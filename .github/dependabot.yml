@@ -1,0 +1,30 @@
+# Actualizaciones de dependencias: un PR semanal por ecosistema, con los cambios menores agrupados.
+# Las alertas de seguridad llegan aparte, en cuanto se publican (Settings > Code security).
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    groups:
+      menores: { update-types: [minor, patch] }
+
+  - package-ecosystem: npm
+    directory: /ui
+    schedule: { interval: weekly, day: monday }
+    ignore:
+      # TypeScript 7 aún no lo admite Angular 22 (rompe el build). Quitar cuando Angular lo soporte.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+    groups:
+      angular: { patterns: ['@angular/*', '@angular-devkit/*'] }
+      menores: { update-types: [minor, patch] }
+
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly, day: monday }
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    groups:
+      acciones: { patterns: ['*'] }

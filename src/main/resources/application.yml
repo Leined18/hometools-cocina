@@ -1,0 +1,122 @@
+server:
+  port: ${COCINA_PORT:8094}
+  shutdown: graceful
+  # La interfaz viaja comprimida (cerca de un tercio de su tamaño). El JSON de la API no: ocupa poco.
+  compression:
+    enabled: true
+    mime-types: text/html,text/css,text/javascript,application/javascript,image/svg+xml,application/wasm
+  # Detrás del gateway: respeta X-Forwarded-Host/Proto/Prefix para que Location y OpenAPI usen la URL pública.
+  request:
+    header:
+      forwarded:
+        strategy: framework
+        use-prefix: true
+
+spring:
+  application:
+    name: hometools-cocina
+  config:
+    # Nombre, familia, permisos y tipo de catálogo de este módulo.
+    import: classpath:module.yml
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5434/cocina}
+    username: ${DATABASE_USER:cocina}
+    password: ${DATABASE_PASSWORD:}
+    hikari:
+      # Si la base de datos no responde, fallar en 5 s con un 500 (con traceId) en vez de esperar 30 s: el
+      # gateway corta a los 10 s y el usuario solo vería un timeout sin referencia.
+      connection-timeout: ${DATABASE_CONNECTION_TIMEOUT_MS:5000}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+  web:
+    resources:
+      cache:
+        # Dentro del jar todos los archivos llevan la misma fecha (1980), también al cambiar de versión. Con ella, el
+        # servidor respondería 304 y el navegador se quedaría con la interfaz antigua.
+        use-last-modified: false
+        cachecontrol:
+          # index.html y demás archivos sin hash: pedirlos en cada visita.
+          # Los que llevan hash se guardan para siempre: ver StaticFilesConfig.
+          no-cache: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${AUTH0_ISSUER_URI:https://leined-dev.eu.auth0.com/}
+
+hometools:
+  security:
+    audience: ${AUTH0_AUDIENCE:https://health-tools-api}
+    roles-claim: ${AUTH0_ROLES_CLAIM:permissions}
+    # Vacío = https://<emisor>/.well-known/jwks.json
+    jwk-set-uri: ${AUTH0_JWK_SET_URI:}
+  cors:
+    allowed-origins: ${HOMETOOLS_CORS_ALLOWED_ORIGINS:http://localhost:4200,http://localhost:8080,http://localhost:8094}
+  web:
+    # Quién puede abrir la app en un iframe (CSP frame-ancestors, separados por espacios): el portal web (mismo
+    # origen) y las apps instaladas de escritorio (Tauri) y móvil (Capacitor), que llevan el portal dentro.
+    frame-ancestors: ${HOMETOOLS_FRAME_ANCESTORS:'self' tauri://localhost http://tauri.localhost capacitor://localhost https://localhost}
+  manifest:
+    route: ${COCINA_PUBLIC_ROUTE:/apps/cocina/}
+
+# OpenAPI y Swagger UI. En un servidor público se apagan con API_DOCS_ENABLED=false.
+springdoc:
+  api-docs:
+    enabled: ${API_DOCS_ENABLED:true}
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: ${API_DOCS_ENABLED:true}
+    path: /swagger-ui.html
+
+management:
+  # Actuator en un puerto propio, interno: no se publica ni pasa por el gateway. Así las métricas no quedan a la
+  # vista desde Internet y Prometheus las lee sin token. Docker comprueba la salud por este puerto.
+  server:
+    port: ${MANAGEMENT_PORT:9094}
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  info:
+    build:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    # Histograma de tiempos de respuesta: permite calcular percentiles (p95, p99) en Prometheus.
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+  observations:
+    enable:
+      # Los pasos internos de Spring Security no aportan y llenan las trazas de ruido.
+      spring.security: false
+  tracing:
+    # Proporción de peticiones con traza (1.0 = todas). Con poco tráfico conviene verlas todas.
+    sampling:
+      probability: ${TRACING_SAMPLING_PROBABILITY:1.0}
+  # Las trazas solo salen si se define el destino OTLP, p. ej.
+  #   MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT=http://otel:4318/v1/traces
+  # Sin destino, el traceId sigue apareciendo en los logs y en los errores de la API.
+  otlp:
+    metrics:
+      export:
+        # Las métricas se leen de /actuator/prometheus. El envío por OTLP es opcional (OTLP_METRICS_ENABLED=true).
+        enabled: ${OTLP_METRICS_ENABLED:false}
+
+logging:
+  # En contenedores se activan los logs JSON con LOGGING_STRUCTURED_FORMAT_CONSOLE=ecs (ver Dockerfile).
+  # En local se quedan en texto legible.
+  level:
+    audit: INFO

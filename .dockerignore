@@ -1,0 +1,11 @@
+target
+ui/node_modules
+ui/.angular
+ui/dist
+src/main/resources/static
+.git
+.github
+.env
+*.log
+.idea
+.vscode

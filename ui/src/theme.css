@@ -1,0 +1,29 @@
+/* Colores de HomeTools: el Atardecer del portal con las luces de casa encendidas (los de Almacén). */
+@import '@healthtools/design-system/themes/atardecer.css';
+
+:root {
+  --ht-color-bg: #1b1129;
+  --ht-color-surface: #281a3a;
+  --ht-color-surface-muted: #352349;
+  --ht-color-text: #fff6ee;
+  --ht-color-text-muted: #d8c5d8;
+  --ht-color-text-on-primary: #2b1430;
+  --ht-color-border: #56406a;
+
+  --ht-color-primary: #ffb98a;
+  --ht-color-primary-strong: #ffe0c8;
+  --ht-color-primary-soft: #4b2c4a;
+  --ht-color-selection: #ffb98a;
+
+  --ht-color-warning: #ffe08a;
+  --ht-color-warning-soft: #3d3016;
+  --ht-color-warning-border: #75602a;
+  --ht-focus-ring: 0 0 0 2px #1b1129, 0 0 0 4px #ffe0c8;
+}
+body {
+  background:
+    radial-gradient(56rem 30rem at 85% -6rem, rgb(214 104 118 / 26%), transparent 70%),
+    radial-gradient(50rem 34rem at 0% 20rem, rgb(112 70 168 / 30%), transparent 70%),
+    var(--ht-color-bg);
+  background-attachment: fixed;
+}

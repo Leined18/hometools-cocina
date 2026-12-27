@@ -1,0 +1,150 @@
+name: CI
+
+# En cada PR: formato, pruebas, imagen y análisis de vulnerabilidades.
+# Al fusionar en main (o al crear una etiqueta v1.2.3): además publica la imagen en GHCR y la firma si hay clave.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  IMAGE: ghcr.io/leined18/hometools-cocina
+  # Docker Hub responde 401 en los runners de GitHub: las imágenes base salen del espejo público de AWS.
+  REGISTRY: public.ecr.aws/docker/library
+
+jobs:
+  api:
+    name: API (formato, pruebas y PostgreSQL real)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Formato, pruebas unitarias y de integración
+        # Spotless comprueba el formato; PostgresMigrationIT usa Testcontainers.
+        run: ./mvnw -B verify
+
+  ui:
+    name: Interfaz Angular
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ui
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
+      - name: Dependencias con vulnerabilidades altas o críticas
+        run: npm audit --omit=dev --audit-level=high
+
+  image:
+    name: Imagen Docker (análisis y publicación)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: [api, ui]
+    permissions:
+      contents: read
+      packages: write
+    env:
+      PUBLISH: ${{ github.event_name != 'pull_request' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Etiquetas de la imagen
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=sha,format=short,prefix=sha-
+            type=ref,event=branch
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Construir
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          build-args: REGISTRY=${{ env.REGISTRY }}
+          load: true
+          tags: |
+            ${{ steps.meta.outputs.tags }}
+            scan/hometools-cocina:ci
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Buscar vulnerabilidades (Grype)
+        # Falla si hay alguna CRÍTICA con arreglo publicado. El informe completo queda en el log.
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          image: scan/hometools-cocina:ci
+          severity-cutoff: critical
+          only-fixed: true
+          output-format: table
+
+      - name: Iniciar sesión en GHCR
+        if: env.PUBLISH == 'true'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publicar
+        id: push
+        if: env.PUBLISH == 'true'
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          build-args: REGISTRY=${{ env.REGISTRY }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          provenance: mode=max
+          sbom: true
+
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        if: env.PUBLISH == 'true'
+        with:
+          cosign-release: v3.1.7
+
+      - name: Firmar la imagen
+        # Firma con una clave propia (secretos COSIGN_PRIVATE_KEY y COSIGN_PASSWORD) y sin registro público de
+        # transparencia, para no publicar el nombre de este repo privado. Sin la clave, se avisa y se sigue.
+        if: env.PUBLISH == 'true'
+        env:
+          COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: |
+          if [ -z "$COSIGN_PRIVATE_KEY" ]; then
+            echo "::notice::Imagen publicada sin firmar: falta el secreto COSIGN_PRIVATE_KEY (ver README, 'Publicación')."
+            exit 0
+          fi
+          cosign sign --yes --key env://COSIGN_PRIVATE_KEY --use-signing-config=false --tlog-upload=false "$IMAGE@$DIGEST"

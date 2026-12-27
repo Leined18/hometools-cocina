@@ -1,0 +1,6 @@
+# Base H2 en modo PostgreSQL para tests rápidos sin Docker. Flyway aplica las mismas migraciones.
+spring:
+  datasource:
+    url: jdbc:h2:mem:cocina;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
