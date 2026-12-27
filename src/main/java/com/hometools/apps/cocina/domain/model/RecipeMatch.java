@@ -7,18 +7,19 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
- * Un elemento que responde al buscador universal.
+ * Una receta que responde al buscador universal.
  *
  * @param matched lo que coincidió, para enseñarlo
  * @param score   proporción de conceptos encontrados, de 0 a 1
  */
-public record ItemMatch(Item item, List<String> matched, double score) {
+public record RecipeMatch(Recipe recipe, List<String> matched, double score) {
 
-    /** Vacío si el elemento no contiene ninguno de los conceptos. */
-    public static Optional<ItemMatch> of(Item item, SearchQuery query) {
-        ItemDetails d = item.details();
-        String text = Stream.of(d.name(), d.category(), d.notes(), d.description())
-                .filter(Objects::nonNull)
+    /** Vacío si la receta no contiene ninguno de los conceptos. */
+    public static Optional<RecipeMatch> of(Recipe recipe, SearchQuery query) {
+        RecipeDetails d = recipe.details();
+        String text = Stream.concat(
+                        Stream.of(d.name(), Objects.requireNonNullElse(d.notes(), "")),
+                        d.ingredients().stream().map(Ingredient::name))
                 .collect(Collectors.joining(" "));
         List<String> matched = query.concepts().stream()
                 .flatMap(forms -> forms.stream()
@@ -30,6 +31,6 @@ public record ItemMatch(Item item, List<String> matched, double score) {
             return Optional.empty();
         }
         double score = (double) matched.size() / query.concepts().size();
-        return Optional.of(new ItemMatch(item, matched, Math.round(score * 100) / 100.0));
+        return Optional.of(new RecipeMatch(recipe, matched, Math.round(score * 100) / 100.0));
     }
 }

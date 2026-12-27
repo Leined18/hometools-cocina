@@ -2,9 +2,8 @@ package com.hometools.apps.cocina.infrastructure.persistence;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.hometools.apps.cocina.domain.model.Item;
-import com.hometools.apps.cocina.domain.model.ItemDetails;
-import com.hometools.apps.cocina.domain.model.ItemSearch;
+import com.hometools.apps.cocina.Recipes;
+import com.hometools.apps.cocina.domain.model.Recipe;
 import java.time.Instant;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,7 +22,7 @@ import org.testcontainers.utility.DockerImageName;
  */
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Import(ItemRepositoryAdapter.class)
+@Import(RecipeRepositoryAdapter.class)
 @Testcontainers(disabledWithoutDocker = true)
 class PostgresMigrationIT {
 
@@ -34,21 +33,19 @@ class PostgresMigrationIT {
                     .asCompatibleSubstituteFor("postgres"));
 
     @Autowired
-    private ItemRepositoryAdapter adapter;
+    private RecipeRepositoryAdapter adapter;
 
     @Test
-    void migratesAndSearchesOnPostgres() {
-        adapter.save(Item.create(
-                new ItemDetails("Taladro azul", "Herramientas", null, null, null),
-                Instant.parse("2026-12-16T10:00:00Z"),
-                "ana"));
+    void migratesAndKeepsRecipesOnPostgres() {
+        Recipe saved =
+                adapter.save(Recipe.create(Recipes.named("Lentejas"), Instant.parse("2026-12-27T10:00:00Z"), "ana"));
+        adapter.markSaved("ana", saved.id());
 
-        ItemSearch search = new ItemSearch("taladro", "herramientas", 0, 10);
-        assertThat(adapter.search(search, "ana").totalItems()).isEqualTo(1);
-        assertThat(adapter.search(search, null).totalItems()).isEqualTo(1);
-        assertThat(adapter.search(search, "luis").totalItems()).isZero();
-        // Con dueño y sin él: PostgreSQL tiene que saber el tipo del parámetro aunque sea nulo.
-        assertThat(adapter.findCategories("ana")).containsExactly("Herramientas");
-        assertThat(adapter.findCategories(null)).containsExactly("Herramientas");
+        assertThat(adapter.findByOwner("ana"))
+                .singleElement()
+                .satisfies(recipe -> assertThat(recipe.details()).isEqualTo(Recipes.named("Lentejas")));
+        assertThat(adapter.findSaved("ana")).containsExactly(saved.id());
+        adapter.delete(saved.id());
+        assertThat(adapter.findSaved("ana")).isEmpty();
     }
 }

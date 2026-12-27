@@ -1,11 +1,11 @@
 package com.hometools.apps.cocina.infrastructure.web.dto;
 
-import com.hometools.apps.cocina.domain.model.ItemDetails;
-import com.hometools.apps.cocina.domain.model.ItemMatch;
+import com.hometools.apps.cocina.domain.model.Ingredient;
+import com.hometools.apps.cocina.domain.model.RecipeDetails;
+import com.hometools.apps.cocina.domain.model.RecipeMatch;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
-import java.util.Objects;
-import java.util.stream.Stream;
+import java.util.stream.Collectors;
 
 /** Un resultado del buscador universal, con el formato común a todas las apps (ADR-006 de VitaTools). */
 public record SearchHitResponse(
@@ -29,21 +29,21 @@ public record SearchHitResponse(
 
     private static final int SUMMARY_MAX = 280;
 
-    public static SearchHitResponse from(ItemMatch match, String module) {
-        ItemDetails d = match.item().details();
-        String summary = Stream.of(d.notes(), d.description(), d.category())
-                .filter(Objects::nonNull)
-                .findFirst()
-                .map(text -> text.length() <= SUMMARY_MAX ? text : text.substring(0, SUMMARY_MAX - 1) + "…")
-                .orElse("");
+    public static SearchHitResponse from(RecipeMatch match, String module) {
+        RecipeDetails d = match.recipe().details();
+        String summary = d.minutes() + " min · "
+                + d.ingredients().stream().map(Ingredient::name).collect(Collectors.joining(", "));
+        if (summary.length() > SUMMARY_MAX) {
+            summary = summary.substring(0, SUMMARY_MAX - 1) + "…";
+        }
         return new SearchHitResponse(
                 module,
-                "elemento",
+                "receta",
                 d.name(),
                 summary,
                 match.matched(),
                 match.score(),
-                "#elemento/" + match.item().id(),
-                d.source());
+                "#receta/" + match.recipe().id(),
+                null);
     }
 }

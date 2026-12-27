@@ -1,6 +1,5 @@
 package com.hometools.apps.cocina.infrastructure.config;
 
-import com.hometools.apps.cocina.domain.model.CatalogRules;
 import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
@@ -19,8 +18,7 @@ public record ModuleProperties(
         String icon,
         String family,
         List<String> readers,
-        List<String> editors,
-        CatalogRules catalog) {
+        List<String> editors) {
 
     boolean openToAnyAccount() {
         return readers.contains("*");

@@ -1,7 +1,8 @@
 package com.hometools.apps.cocina.infrastructure.config;
 
-import com.hometools.apps.cocina.application.service.ItemService;
-import com.hometools.apps.cocina.domain.port.ItemRepository;
+import com.hometools.apps.cocina.application.service.RecipeService;
+import com.hometools.apps.cocina.domain.port.RecipeBook;
+import com.hometools.apps.cocina.domain.port.RecipeRepository;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
@@ -22,8 +23,8 @@ class ApplicationConfig {
     }
 
     @Bean
-    ItemService itemService(ItemRepository repository, ModuleProperties module, Clock clock) {
-        return new ItemService(repository, module.catalog(), clock);
+    RecipeService recipeService(RecipeRepository repository, RecipeBook book, Clock clock) {
+        return new RecipeService(repository, book, clock);
     }
 
     @Bean

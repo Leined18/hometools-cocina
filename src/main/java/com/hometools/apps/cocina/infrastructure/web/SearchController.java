@@ -1,6 +1,6 @@
 package com.hometools.apps.cocina.infrastructure.web;
 
-import com.hometools.apps.cocina.application.service.ItemService;
+import com.hometools.apps.cocina.application.service.RecipeService;
 import com.hometools.apps.cocina.infrastructure.config.ModuleProperties;
 import com.hometools.apps.cocina.infrastructure.web.dto.SearchHitResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -24,10 +24,10 @@ import org.springframework.web.bind.annotation.RestController;
 @SecurityRequirement(name = "bearer")
 class SearchController {
 
-    private final ItemService service;
+    private final RecipeService service;
     private final String module;
 
-    SearchController(ItemService service, ModuleProperties module) {
+    SearchController(RecipeService service, ModuleProperties module) {
         this.service = service;
         this.module = module.id();
     }

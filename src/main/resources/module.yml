@@ -12,8 +12,3 @@ hometools:
     # Quién ve el contenido y quién lo edita: roles de Auth0 (ADR-008 de VitaTools). "*" es cualquier cuenta.
     readers: [HOGAR]
     editors: [HOGAR]
-    catalog:
-      # false: cada persona ve solo lo que ha creado. true: un catálogo común para todos.
-      shared: false
-      # true: cada elemento tiene que decir de dónde sale la información.
-      source-required: false

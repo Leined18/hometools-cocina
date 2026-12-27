@@ -4,7 +4,7 @@ package com.hometools.apps.cocina.application.exception;
 public class StaleVersionException extends RuntimeException {
 
     public StaleVersionException() {
-        this("El elemento ha cambiado desde que lo abriste. Recarga y vuelve a intentarlo");
+        this("La receta ha cambiado desde que lo abriste. Recarga y vuelve a intentarlo");
     }
 
     public StaleVersionException(String message) {

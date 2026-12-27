@@ -1,6 +1,7 @@
 package com.hometools.apps.cocina.infrastructure.web;
 
-import com.hometools.apps.cocina.application.exception.ItemNotFoundException;
+import com.hometools.apps.cocina.application.exception.IncludedRecipeException;
+import com.hometools.apps.cocina.application.exception.RecipeNotFoundException;
 import com.hometools.apps.cocina.application.exception.StaleVersionException;
 import com.hometools.apps.cocina.domain.model.DomainValidationException;
 import io.micrometer.tracing.Span;
@@ -47,9 +48,14 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         return problem;
     }
 
-    @ExceptionHandler(ItemNotFoundException.class)
-    ProblemDetail notFound(ItemNotFoundException e) {
-        return problem(HttpStatus.NOT_FOUND, "not-found", "Elemento no encontrado", e.getMessage());
+    @ExceptionHandler(RecipeNotFoundException.class)
+    ProblemDetail notFound(RecipeNotFoundException e) {
+        return problem(HttpStatus.NOT_FOUND, "not-found", "Receta no encontrada", e.getMessage());
+    }
+
+    @ExceptionHandler(IncludedRecipeException.class)
+    ProblemDetail included(IncludedRecipeException e) {
+        return problem(HttpStatus.CONFLICT, "included-recipe", "Receta incluida", e.getMessage());
     }
 
     @ExceptionHandler(StaleVersionException.class)
