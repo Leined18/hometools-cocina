@@ -1,0 +1,72 @@
+<a class="ht-skip-link" href="#contenido" (click)="$event.preventDefault(); main.focus()"
+  >Saltar al contenido</a
+>
+
+<header class="topbar" [class.topbar-embedded]="session.embedded">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <ht-icon [name]="module.icon" />
+    </span>
+    <div>
+      <h1>{{ module.name }}</h1>
+      <p class="brand-sub">{{ module.tagline }}</p>
+    </div>
+  </div>
+
+  <!-- Dentro del portal, quién eres ya lo dice su barra. -->
+  <div class="session">
+    @if (session.authenticated() && !session.embedded) {
+      <span class="avatar" aria-hidden="true">{{ initials(session.user()?.name) }}</span>
+      <span class="session-name">
+        {{ session.user()?.name ?? 'Usuario' }}
+        @if (!session.canEdit()) {
+          <small>Sin acceso</small>
+        }
+      </span>
+      <button type="button" class="button button-ghost" (click)="session.logout()">
+        Cerrar sesión
+      </button>
+    } @else if (!session.authenticated() && !session.loading()) {
+      <button type="button" class="button button-primary" (click)="session.login()">
+        Iniciar sesión
+      </button>
+    }
+  </div>
+</header>
+
+<main #main id="contenido" class="content" tabindex="-1">
+  @if (session.error(); as e) {
+    <p class="alert alert-error" role="alert">{{ e }}</p>
+  }
+
+  @if (session.loading()) {
+    <div class="placeholder" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      Comprobando tu sesión…
+    </div>
+  } @else if (!session.authenticated()) {
+    <section class="welcome" aria-labelledby="welcome-title">
+      <ht-icon class="welcome-icon" [name]="module.icon" />
+      <h2 id="welcome-title">{{ module.name }}</h2>
+      <p>{{ module.tagline }} Inicia sesión con tu cuenta de VitaTools para continuar.</p>
+      <button type="button" class="button button-primary button-lg" (click)="session.login()">
+        Iniciar sesión
+      </button>
+    </section>
+  } @else if (session.canRead()) {
+    <ht-kitchen />
+  } @else if (module.requestRole) {
+    <ht-access-request />
+  } @else {
+    <div class="placeholder">
+      <h2>Tu cuenta no puede usar {{ module.name }}</h2>
+      <p>Si lo necesitas, habla con un administrador de VitaTools.</p>
+    </div>
+  }
+</main>
+
+@if (module.notice) {
+  <footer class="notice">
+    <p>{{ module.notice }}</p>
+  </footer>
+}

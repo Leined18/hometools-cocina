@@ -1,0 +1,291 @@
+@if (atStove() && cookingRecipe(); as recipe) {
+  <ht-cooking
+    [recipe]="recipe"
+    [start]="cooking()!"
+    (finished)="finished($event)"
+    (left)="atStove.set(false)"
+  />
+} @else {
+  <nav class="tabs" aria-label="Secciones de Cocina">
+    <button
+      type="button"
+      [attr.aria-current]="view() === 'today' ? 'page' : null"
+      (click)="view.set('today')"
+    >
+      <ht-icon name="calendar" /> Hoy
+    </button>
+    <button
+      type="button"
+      [attr.aria-current]="view() === 'recipes' ? 'page' : null"
+      (click)="view.set('recipes')"
+    >
+      <ht-icon name="book" /> Recetas
+    </button>
+  </nav>
+
+  @if (cookingRecipe(); as recipe) {
+    <button type="button" class="resume" (click)="backToStove()">
+      <ht-icon name="food" />
+      <span
+        >Sigue cocinando <strong>{{ recipe.name }}</strong></span
+      >
+    </button>
+  }
+
+  @if (loadProblem(); as p) {
+    <div class="placeholder" role="alert">
+      <p>{{ p.message }}</p>
+      <button type="button" class="button button-primary" (click)="load()">Reintentar</button>
+    </div>
+  } @else if (!recipes()) {
+    <ul class="menu" aria-hidden="true">
+      @for (i of [1, 2, 3]; track i) {
+        <li class="skeleton"></li>
+      }
+    </ul>
+  } @else if (view() === 'today') {
+    <div class="lead">
+      <h2>¿Qué comemos hoy?</h2>
+      @if (pantry.spaces().length > 1) {
+        <label class="filter">
+          <span class="ht-visually-hidden">Espacio de Almacén</span>
+          <select #space [value]="pantry.space()?.id" (change)="changeSpace(space.value)">
+            @for (s of pantry.spaces(); track s.id) {
+              <option [value]="s.id" [selected]="s.id === pantry.space()?.id">{{ s.name }}</option>
+            }
+          </select>
+        </label>
+      }
+    </div>
+    <ul class="menu">
+      @for (entry of menu(); track entry.meal) {
+        @if (entry.recipe; as recipe) {
+          <li class="card" [class]="'meal-' + entry.meal">
+            <button type="button" class="card-open" (click)="open(recipe)">
+              <ht-meal-art class="card-art" [meal]="entry.meal" />
+              <span class="card-meal">{{ entry.name }}</span>
+              <span class="card-name">{{ recipe.name }}</span>
+              <span class="card-info">
+                <ht-icon name="clock" /> {{ recipe.minutes }} min
+                @if (coverage().get(recipe.id); as c) {
+                  <span class="have" [class.have-all]="c.have === c.total">
+                    @if (c.have === c.total) {
+                      <ht-icon name="check" /> Lo tienes todo
+                    } @else {
+                      Tienes {{ c.have }} de {{ c.total }}
+                    }
+                  </span>
+                }
+              </span>
+            </button>
+            <button
+              type="button"
+              class="another"
+              [attr.aria-label]="'Otra receta para ' + entry.name.toLowerCase()"
+              (click)="another(entry.meal)"
+            >
+              <ht-icon name="dice" /> Otra
+            </button>
+          </li>
+        }
+      }
+    </ul>
+    @if (pantry.empty()) {
+      <p class="hint">
+        Crea un espacio en Almacén y Cocina te dirá qué ingredientes tienes ya en casa.
+      </p>
+    }
+  } @else {
+    <section class="toolbar" aria-label="Buscar y filtrar">
+      <label class="search">
+        <span class="ht-visually-hidden">Buscar recetas</span>
+        <ht-icon name="search" />
+        <input
+          #search
+          type="search"
+          placeholder="Receta o ingrediente"
+          autocomplete="off"
+          [value]="text()"
+          (input)="text.set(search.value)"
+        />
+      </label>
+      <button type="button" class="button button-primary new" (click)="startCreate()">
+        <ht-icon name="plus" /> Nueva receta
+      </button>
+    </section>
+    <div class="filters" role="group" aria-label="Filtrar recetas">
+      @for (f of filters; track f.id) {
+        <button type="button" [attr.aria-pressed]="filter() === f.id" (click)="filter.set(f.id)">
+          {{ f.name }}
+        </button>
+      }
+    </div>
+    <p class="ht-visually-hidden" aria-live="polite">{{ shown().length }} recetas</p>
+    <ul class="grid">
+      @for (recipe of shown(); track recipe.id) {
+        <li [class]="'meal-' + recipe.meal">
+          <button type="button" class="row" (click)="open(recipe)">
+            <ht-meal-art class="row-art" [meal]="recipe.meal" />
+            <span class="row-body">
+              <span class="row-name">{{ recipe.name }}</span>
+              <span class="card-info">
+                {{ recipe.minutes }} min
+                @if (coverage().get(recipe.id); as c) {
+                  <span class="have" [class.have-all]="c.have === c.total">
+                    @if (c.have === c.total) {
+                      <ht-icon name="check" /> Lo tienes todo
+                    } @else {
+                      Tienes {{ c.have }} de {{ c.total }}
+                    }
+                  </span>
+                }
+              </span>
+            </span>
+            @if (recipe.saved) {
+              <ht-icon class="saved" name="heart" />
+              <span class="ht-visually-hidden">Guardada</span>
+            }
+          </button>
+        </li>
+      } @empty {
+        <li class="placeholder">
+          @if (filter() === 'SAVED' && !text()) {
+            <p>Pulsa el corazón de una receta para tenerla aquí.</p>
+          } @else if (filter() === 'MINE' && !text()) {
+            <p>Aún no has escrito ninguna receta.</p>
+          } @else {
+            <p>No hay recetas que coincidan.</p>
+          }
+        </li>
+      }
+    </ul>
+  }
+}
+
+<!-- Ficha -->
+<ht-dialog #detail size="wide" [heading]="selected()?.name ?? ''">
+  @if (selected(); as recipe) {
+    <div [class]="'sheet meal-' + recipe.meal">
+      <ht-meal-art class="sheet-art" [meal]="recipe.meal" />
+      <div class="sheet-meta">
+        <span><ht-icon name="clock" /> {{ recipe.minutes }} min</span>
+        <span class="stepper" role="group" aria-label="Personas">
+          <button
+            type="button"
+            aria-label="Una persona menos"
+            [disabled]="servings() === 1"
+            (click)="addServings(-1)"
+          >
+            <ht-icon name="minus" />
+          </button>
+          <span aria-live="polite">
+            {{ servings() }} {{ servings() === 1 ? 'persona' : 'personas' }}
+          </span>
+          <button type="button" aria-label="Una persona más" (click)="addServings(1)">
+            <ht-icon name="plus" />
+          </button>
+        </span>
+        <button
+          type="button"
+          class="icon-button heart"
+          [attr.aria-pressed]="recipe.saved"
+          [attr.aria-label]="recipe.saved ? 'Dejar de guardar' : 'Guardar receta'"
+          (click)="toggleSaved(recipe)"
+        >
+          <ht-icon name="heart" />
+        </button>
+      </div>
+      @if (actionProblem(); as p) {
+        <p class="alert alert-error" role="alert">{{ p }}</p>
+      }
+
+      <h3>Ingredientes</h3>
+      <ul class="needs">
+        @for (need of needs(); track $index) {
+          <li>
+            <span class="needs-name">{{ need.ingredient.name }}</span>
+            <span>{{ amountOf(need) }}</span>
+            @if (pantry.connected()) {
+              <span [class]="'stock stock-' + need.state">{{ stockOf(need) }}</span>
+            }
+          </li>
+        }
+      </ul>
+      @if (missing().length) {
+        <button
+          type="button"
+          class="button button-ghost buy"
+          [disabled]="shopping() !== 'idle'"
+          (click)="buyMissing()"
+        >
+          <ht-icon [name]="shopping() === 'done' ? 'check' : 'cart'" />
+          {{
+            shopping() === 'done'
+              ? 'Apuntado en la compra'
+              : shopping() === 'busy'
+                ? 'Apuntando…'
+                : 'Apuntar lo que falta en la compra'
+          }}
+        </button>
+      }
+
+      <h3>Pasos</h3>
+      <ol class="how">
+        @for (step of recipe.steps; track $index) {
+          <li>{{ step }}</li>
+        }
+      </ol>
+      @if (recipe.notes) {
+        <p class="hint">{{ recipe.notes }}</p>
+      }
+    </div>
+    <footer class="dialog-actions">
+      @if (recipe.mine) {
+        <button type="button" class="button button-danger-ghost push-left" (click)="askDelete()">
+          <ht-icon name="trash" /> Eliminar
+        </button>
+      }
+      <button type="button" class="button button-ghost" (click)="startEdit(recipe)">
+        <ht-icon name="pencil" /> {{ recipe.mine ? 'Editar' : 'Hacer mi versión' }}
+      </button>
+      <button type="button" class="button button-primary" (click)="cook(recipe)">
+        <ht-icon name="food" /> Cocinar
+      </button>
+    </footer>
+  }
+</ht-dialog>
+
+<!-- Alta / edición -->
+<ht-dialog #formDialog size="wide" [heading]="editing() ? 'Editar receta' : 'Nueva receta'">
+  <ht-recipe-form
+    [busy]="saving()"
+    [problem]="formProblem()"
+    (submitted)="save($event)"
+    (cancelled)="formDialog.close()"
+  />
+</ht-dialog>
+
+<!-- Confirmar borrado -->
+<ht-dialog #confirmDialog size="narrow" heading="¿Eliminar esta receta?">
+  @if (selected(); as recipe) {
+    <p>Se borrará «{{ recipe.name }}». Esta acción no se puede deshacer.</p>
+    @if (formProblem(); as p) {
+      <p class="alert alert-error" role="alert">{{ p.message }}</p>
+    }
+    <footer class="dialog-actions">
+      <button type="button" class="button button-ghost" (click)="confirmDialog.close()">
+        Cancelar
+      </button>
+      <button
+        type="button"
+        class="button button-danger"
+        [disabled]="saving()"
+        (click)="confirmDelete(recipe)"
+      >
+        {{ saving() ? 'Eliminando…' : 'Eliminar' }}
+      </button>
+    </footer>
+  }
+</ht-dialog>
+
+<p class="toast" [class.toast-shown]="toast()" role="status">{{ toast() }}</p>

@@ -1,0 +1,4 @@
+# mvnw se ejecuta dentro de contenedores Linux: siempre con LF, también en clones de Windows.
+/mvnw text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf

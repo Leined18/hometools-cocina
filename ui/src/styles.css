@@ -1,0 +1,446 @@
+/* Piezas comunes de la interfaz. Los colores están en theme.css; las fuentes, los tokens y la base, en
+   @healthtools/design-system (ver angular.json). */
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+/* Botones */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  background: none;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.button-lg {
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 1.05rem;
+}
+.button-sm {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 0.9rem;
+}
+.button-primary {
+  background: var(--ht-color-primary);
+  color: var(--ht-color-text-on-primary);
+}
+.button-primary:hover:not(:disabled) {
+  background: var(--ht-color-primary-strong);
+}
+.button-ghost {
+  border-color: var(--ht-color-border);
+  background: var(--ht-color-surface);
+}
+.button-ghost:hover:not(:disabled) {
+  border-color: var(--ht-color-primary);
+  color: var(--ht-color-primary-strong);
+}
+.button-danger {
+  background: var(--ht-color-danger);
+  color: var(--ht-color-text-on-primary);
+}
+.button-danger-ghost {
+  color: var(--ht-color-danger);
+  border-color: var(--ht-color-danger-border);
+  background: var(--ht-color-surface);
+}
+.button-danger-ghost:hover:not(:disabled) {
+  background: var(--ht-color-danger-soft);
+}
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--ht-color-text-muted);
+  font-size: 1rem;
+}
+.icon-button:hover {
+  background: var(--ht-color-surface-muted);
+  color: var(--ht-color-text);
+}
+.icon-danger:hover {
+  color: var(--ht-color-danger);
+  background: var(--ht-color-danger-soft);
+}
+
+/* Avisos */
+.alert {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+.alert-error {
+  color: var(--ht-color-danger);
+  background: var(--ht-color-danger-soft);
+}
+
+.chip {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ht-color-primary-strong);
+  background: var(--ht-color-primary-soft);
+  white-space: nowrap;
+}
+.chip-low {
+  color: var(--ht-color-warning);
+  background: var(--ht-color-warning-soft);
+}
+
+/* Piezas comunes a las vistas (catálogo y formularios) */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.search {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  min-height: 50px;
+  background: var(--ht-color-surface);
+  border: 1px solid var(--ht-color-border);
+  border-radius: 16px;
+  color: var(--ht-color-text-muted);
+}
+.search:focus-within {
+  border-color: var(--ht-color-primary);
+  box-shadow: var(--ht-focus-ring);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ht-color-text);
+  min-height: 42px;
+}
+.filter select {
+  min-height: 44px;
+  padding: 0 36px 0 14px;
+  border: 1px solid var(--ht-color-border);
+  border-radius: 14px;
+  background: var(--ht-color-surface);
+  cursor: pointer;
+  max-width: 260px;
+}
+.link {
+  min-height: 32px;
+  margin-left: 6px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ht-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.result-count {
+  margin: 0 0 12px;
+  color: var(--ht-color-text-muted);
+  font-size: 0.9rem;
+}
+.skeleton {
+  list-style: none;
+  border-radius: var(--ht-radius-md);
+  background: linear-gradient(
+    90deg,
+    var(--ht-color-surface-muted) 0%,
+    var(--ht-color-bg) 50%,
+    var(--ht-color-surface-muted) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+  color: var(--ht-color-text-muted);
+}
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 56px 20px;
+  text-align: center;
+  color: var(--ht-color-text-muted);
+  background: var(--ht-color-surface);
+  border: 1px solid var(--ht-color-border);
+  border-radius: 24px;
+}
+.placeholder p {
+  margin: 0;
+}
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--ht-color-primary-soft);
+  border-top-color: var(--ht-color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.alert-warning {
+  color: var(--ht-color-warning);
+  background: var(--ht-color-warning-soft);
+}
+.alert-info {
+  color: var(--ht-color-text);
+  background: var(--ht-color-primary-soft);
+}
+.field-hint {
+  color: var(--ht-color-text-muted);
+  font-size: 0.82rem;
+}
+
+/* Diálogos */
+.dialog {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: 26px;
+  border-radius: 26px;
+  color: var(--ht-color-text);
+  background: var(--ht-color-surface);
+}
+.dialog-wide {
+  width: min(760px, calc(100vw - 24px));
+}
+.dialog-narrow {
+  width: min(440px, calc(100vw - 24px));
+}
+.dialog h2 {
+  font-size: 1.25rem;
+}
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.dialog-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+/* Formulario */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 16px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field-wide {
+  grid-column: 1 / -1;
+}
+.field > span {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.field abbr {
+  color: var(--ht-color-danger);
+  text-decoration: none;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 1px solid var(--ht-color-border);
+  border-radius: 14px;
+  background: var(--ht-color-surface-muted);
+}
+.field textarea {
+  resize: vertical;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--ht-color-primary);
+  box-shadow: var(--ht-focus-ring);
+  outline: none;
+}
+.field [aria-invalid='true'] {
+  border-color: var(--ht-color-danger);
+}
+.field-error {
+  min-height: 1.2em;
+  color: var(--ht-color-danger);
+  font-size: 0.82rem;
+}
+
+.field select {
+  min-height: 44px;
+}
+.amount {
+  display: flex;
+  gap: 8px;
+}
+.amount select {
+  flex: 0 0 84px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.check input {
+  width: 20px;
+  height: 20px;
+}
+.push-left {
+  margin-right: auto;
+}
+
+/* Detalle */
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 0;
+}
+.detail dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ht-color-text-muted);
+}
+.detail dd {
+  margin: 4px 0 0;
+}
+.detail-wide {
+  grid-column: 1 / -1;
+}
+.pre {
+  white-space: pre-wrap;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 5;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  margin: 0;
+  padding: 12px 20px;
+  border-radius: 24px;
+  color: var(--ht-color-text-on-primary);
+  background: var(--ht-color-primary-strong);
+  box-shadow: var(--ht-shadow-lg);
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition:
+    opacity var(--ht-duration-normal),
+    transform var(--ht-duration-normal) var(--ht-ease);
+}
+.toast-shown {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.dialog[open] {
+  animation: rise var(--ht-duration-normal) var(--ht-ease);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (max-width: 560px) {
+  /* En el móvil, los diálogos suben desde abajo: los botones quedan junto al pulgar. */
+  .dialog {
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0;
+    padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+    border-radius: 26px 26px 0 0;
+  }
+  .form-grid,
+  .detail {
+    grid-template-columns: 1fr;
+  }
+  .dialog-actions .button {
+    flex: 1;
+  }
+}
+
+/* El color de cada comida: lo usan los dibujos, las tarjetas y el progreso al cocinar. */
+.meal-BREAKFAST {
+  --meal: #ffd27a;
+}
+.meal-LUNCH {
+  --meal: #ff9f80;
+}
+.meal-DINNER {
+  --meal: #bba6ff;
+}
+.meal-SNACK {
+  --meal: #a5ebb4;
+}
+.meal-DESSERT {
+  --meal: #ff9bc4;
+}

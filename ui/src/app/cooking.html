@@ -1,0 +1,145 @@
+<article [class]="'meal-' + recipe().meal">
+  <header class="head">
+    <button type="button" class="icon-button" aria-label="Volver" (click)="left.emit()">
+      <ht-icon name="back" />
+    </button>
+    <div class="title">
+      <h2>{{ recipe().name }}</h2>
+      <p>
+        {{ recipe().minutes }} min · {{ start().servings }}
+        {{ start().servings === 1 ? 'persona' : 'personas' }}
+      </p>
+    </div>
+    <ht-meal-art class="art" [meal]="recipe().meal" />
+  </header>
+
+  <div
+    class="progress"
+    role="progressbar"
+    aria-label="Pasos hechos"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-valuenow]="percent()"
+  >
+    <span [style.width.%]="percent()"></span>
+  </div>
+
+  <div class="columns">
+    <section aria-labelledby="prepare">
+      <h3 id="prepare">Prepara</h3>
+      <ul class="ingredients">
+        @for (need of needs(); track $index) {
+          <li>
+            <label [class.done]="progress().ingredients.includes($index)">
+              <input
+                type="checkbox"
+                [checked]="progress().ingredients.includes($index)"
+                (change)="toggle('ingredients', $index)"
+              />
+              <span class="tick"><ht-icon name="check" /></span>
+              <span class="name">{{ need.ingredient.name }}</span>
+              <span class="amount-text">{{ amountOf(need) }}</span>
+            </label>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="steps">
+      <h3 id="steps">Paso a paso</h3>
+      <ol class="steps">
+        @for (step of recipe().steps; track $index) {
+          <li [class.current]="$index === current()">
+            <label [class.done]="progress().steps.includes($index)">
+              <input
+                type="checkbox"
+                [checked]="progress().steps.includes($index)"
+                (change)="toggle('steps', $index)"
+              />
+              <span class="tick">
+                @if (progress().steps.includes($index)) {
+                  <ht-icon name="check" />
+                } @else {
+                  {{ $index + 1 }}
+                }
+              </span>
+              <span class="name">{{ step }}</span>
+            </label>
+          </li>
+        }
+      </ol>
+      @if (recipe().notes) {
+        <p class="note">{{ recipe().notes }}</p>
+      }
+      <button
+        type="button"
+        class="button button-lg finish"
+        [class.button-primary]="current() === -1"
+        [class.button-ghost]="current() !== -1"
+        (click)="finish()"
+      >
+        ¡Terminado!
+      </button>
+    </section>
+  </div>
+</article>
+
+<ht-dialog #finishDialog heading="¿Qué has gastado?">
+  <p class="explain">
+    Se restará de {{ pantry.space()?.name }} en Almacén. Corrige lo que no cuadre.
+  </p>
+  @if (failed()) {
+    <p class="alert alert-error" role="alert">
+      No se ha podido restar lo marcado en rojo. Lo demás ya está hecho: puedes reintentarlo.
+    </p>
+  }
+  <ul class="spending">
+    @for (s of spending(); track s.item.id) {
+      <li [class.failed]="s.status === 'failed'" [class.spent]="s.status === 'done'">
+        <span class="spending-name">
+          {{ s.item.name }}
+          <small>
+            @if (s.amount === s.item.quantity) {
+              Se acaba
+            } @else {
+              Quedarán {{ format(s.item.quantity - s.amount, s.item.unit) }}
+            }
+          </small>
+        </span>
+        <span class="spending-amount">
+          <input
+            #amount
+            type="number"
+            inputmode="numeric"
+            min="0"
+            [max]="s.item.quantity"
+            [value]="s.amount"
+            [disabled]="busy() || s.status === 'done'"
+            [attr.aria-label]="'Gastado de ' + s.item.name"
+            (change)="
+              setAmount($index, amount.value); amount.value = '' + spending()[$index].amount
+            "
+          />
+          {{ s.item.unit === 'UNIT' ? 'ud' : s.item.unit === 'GRAM' ? 'g' : 'ml' }}
+        </span>
+        <button
+          type="button"
+          class="button button-ghost button-sm"
+          [disabled]="busy() || s.status === 'done' || s.amount === s.item.quantity"
+          [attr.aria-label]="'Se ha acabado ' + s.item.name"
+          (click)="setAmount($index, '' + s.item.quantity)"
+        >
+          Todo
+        </button>
+      </li>
+    }
+  </ul>
+  <footer class="dialog-actions">
+    <button type="button" class="button button-ghost" [disabled]="busy()" (click)="end(0)">
+      No restar
+    </button>
+    <button type="button" class="button button-primary" [disabled]="busy()" (click)="confirm()">
+      {{ busy() ? 'Restando…' : failed() ? 'Reintentar' : 'Restar y terminar' }}
+    </button>
+  </footer>
+</ht-dialog>

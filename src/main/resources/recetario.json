@@ -1,0 +1,806 @@
+{
+  "d97e277f-cb2f-5b97-a364-50fb02891211": {
+    "name": "Tostada con tomate y aceite",
+    "meal": "BREAKFAST",
+    "minutes": 10,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Pan", "quantity": 4, "unit": "UNIT" },
+      { "name": "Tomate", "quantity": 2, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 20, "unit": "MILLILITER" },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Tuesta el pan hasta que esté dorado.",
+      "Ralla los tomates y desecha la piel.",
+      "Reparte el tomate sobre las tostadas.",
+      "Termina con el aceite y una pizca de sal."
+    ]
+  },
+  "5c28cd6f-0785-51fc-8513-debe99b51edb": {
+    "name": "Gachas de avena con plátano",
+    "meal": "BREAKFAST",
+    "minutes": 10,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Copos de avena", "quantity": 100, "unit": "GRAM" },
+      { "name": "Leche", "quantity": 500, "unit": "MILLILITER" },
+      { "name": "Plátano", "quantity": 1, "unit": "UNIT" },
+      { "name": "Canela", "quantity": null, "unit": null },
+      { "name": "Miel", "quantity": 15, "unit": "GRAM" }
+    ],
+    "steps": [
+      "Calienta la leche con la avena a fuego medio.",
+      "Remueve unos 6 minutos, hasta que espese.",
+      "Corta el plátano en rodajas.",
+      "Sirve las gachas con el plátano, la miel y la canela."
+    ]
+  },
+  "de603757-2c79-5f1d-8f64-2fb720cf55b9": {
+    "name": "Huevos revueltos con tostada",
+    "meal": "BREAKFAST",
+    "minutes": 10,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Huevo", "quantity": 4, "unit": "UNIT" },
+      { "name": "Pan", "quantity": 2, "unit": "UNIT" },
+      { "name": "Mantequilla", "quantity": 15, "unit": "GRAM" },
+      { "name": "Leche", "quantity": 30, "unit": "MILLILITER" },
+      { "name": "Sal", "quantity": null, "unit": null },
+      { "name": "Pimienta", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Bate los huevos con la leche, la sal y la pimienta.",
+      "Derrite la mantequilla a fuego suave.",
+      "Echa el huevo y remueve despacio hasta que cuaje, sin dejar partes líquidas.",
+      "Tuesta el pan y sirve los huevos encima."
+    ]
+  },
+  "63c52529-a0ea-515f-97bc-c9b67c883feb": {
+    "name": "Yogur con fruta y nueces",
+    "meal": "BREAKFAST",
+    "minutes": 5,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Yogur natural", "quantity": 2, "unit": "UNIT" },
+      { "name": "Manzana", "quantity": 1, "unit": "UNIT" },
+      { "name": "Nueces", "quantity": 30, "unit": "GRAM" },
+      { "name": "Miel", "quantity": 15, "unit": "GRAM" }
+    ],
+    "steps": [
+      "Lava la manzana y córtala en dados.",
+      "Reparte el yogur en dos cuencos.",
+      "Añade la manzana y las nueces.",
+      "Termina con un hilo de miel."
+    ]
+  },
+  "046e7c9e-39cc-5d3f-8a7b-1aba6ba6d5a1": {
+    "name": "Tortitas de plátano",
+    "meal": "BREAKFAST",
+    "minutes": 15,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Plátano", "quantity": 2, "unit": "UNIT" },
+      { "name": "Huevo", "quantity": 2, "unit": "UNIT" },
+      { "name": "Harina", "quantity": 60, "unit": "GRAM" },
+      { "name": "Aceite de oliva", "quantity": 10, "unit": "MILLILITER" }
+    ],
+    "steps": [
+      "Aplasta los plátanos con un tenedor.",
+      "Mezcla con los huevos y la harina hasta que no queden grumos.",
+      "Calienta una sartén con unas gotas de aceite.",
+      "Haz tortitas pequeñas, unos 2 minutos por cada lado."
+    ]
+  },
+  "494a87e1-da52-5585-ae59-40cb2507ba0a": {
+    "name": "Tostada de aguacate y huevo",
+    "meal": "BREAKFAST",
+    "minutes": 15,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Pan", "quantity": 2, "unit": "UNIT" },
+      { "name": "Aguacate", "quantity": 1, "unit": "UNIT" },
+      { "name": "Huevo", "quantity": 2, "unit": "UNIT" },
+      { "name": "Limón", "quantity": 1, "unit": "UNIT" },
+      { "name": "Sal", "quantity": null, "unit": null },
+      { "name": "Pimienta", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Cuece los huevos 10 minutos en agua hirviendo.",
+      "Aplasta el aguacate con unas gotas de limón, sal y pimienta.",
+      "Tuesta el pan y unta el aguacate.",
+      "Pela los huevos, córtalos en rodajas y ponlos encima."
+    ]
+  },
+  "21227e1e-f62a-50a5-9da7-b999d7ff31b0": {
+    "name": "Batido de fresa y avena",
+    "meal": "BREAKFAST",
+    "minutes": 5,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Fresas", "quantity": 200, "unit": "GRAM" },
+      { "name": "Leche", "quantity": 400, "unit": "MILLILITER" },
+      { "name": "Copos de avena", "quantity": 40, "unit": "GRAM" },
+      { "name": "Miel", "quantity": 10, "unit": "GRAM" }
+    ],
+    "steps": [
+      "Lava las fresas y quítales las hojas.",
+      "Tritura todo junto hasta que quede fino.",
+      "Sirve enseguida, bien frío."
+    ]
+  },
+  "e64f01d0-fa57-5fb8-b98e-b7c17d858ada": {
+    "name": "Lentejas con verduras",
+    "meal": "LUNCH",
+    "minutes": 50,
+    "servings": 4,
+    "notes": "Con lenteja pardina no hace falta remojo.",
+    "ingredients": [
+      { "name": "Lentejas", "quantity": 320, "unit": "GRAM" },
+      { "name": "Zanahoria", "quantity": 2, "unit": "UNIT" },
+      { "name": "Patata", "quantity": 2, "unit": "UNIT" },
+      { "name": "Cebolla", "quantity": 1, "unit": "UNIT" },
+      { "name": "Pimiento verde", "quantity": 1, "unit": "UNIT" },
+      { "name": "Ajo", "quantity": 2, "unit": "UNIT" },
+      { "name": "Tomate frito", "quantity": 100, "unit": "GRAM" },
+      { "name": "Aceite de oliva", "quantity": 30, "unit": "MILLILITER" },
+      { "name": "Laurel", "quantity": null, "unit": null },
+      { "name": "Pimentón", "quantity": null, "unit": null },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Pica la cebolla, el ajo y el pimiento y sofríelos en el aceite.",
+      "Añade la zanahoria y la patata en trozos y el tomate frito.",
+      "Aparta del fuego, añade el pimentón y remueve.",
+      "Echa las lentejas y el laurel y cubre con agua, tres dedos por encima.",
+      "Cuece a fuego suave unos 40 minutos, hasta que estén tiernas.",
+      "Prueba de sal y deja reposar 5 minutos."
+    ]
+  },
+  "6ddd23f0-43c0-5b82-a35c-fa34864939f9": {
+    "name": "Macarrones con tomate y atún",
+    "meal": "LUNCH",
+    "minutes": 25,
+    "servings": 4,
+    "notes": "El atún se cuenta en latas.",
+    "ingredients": [
+      { "name": "Macarrones", "quantity": 400, "unit": "GRAM" },
+      { "name": "Tomate frito", "quantity": 350, "unit": "GRAM" },
+      { "name": "Atún", "quantity": 2, "unit": "UNIT" },
+      { "name": "Cebolla", "quantity": 1, "unit": "UNIT" },
+      { "name": "Queso rallado", "quantity": 80, "unit": "GRAM" },
+      { "name": "Aceite de oliva", "quantity": 20, "unit": "MILLILITER" },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Cuece los macarrones en agua con sal el tiempo que diga el paquete.",
+      "Pica la cebolla y dórala en el aceite.",
+      "Añade el tomate frito y el atún escurrido y calienta 5 minutos.",
+      "Escurre la pasta y mézclala con la salsa.",
+      "Sirve con el queso por encima."
+    ]
+  },
+  "85532ea7-3709-50ee-b487-fb89469b818a": {
+    "name": "Arroz con pollo",
+    "meal": "LUNCH",
+    "minutes": 45,
+    "servings": 4,
+    "notes": null,
+    "ingredients": [
+      { "name": "Arroz", "quantity": 320, "unit": "GRAM" },
+      { "name": "Pollo", "quantity": 600, "unit": "GRAM" },
+      { "name": "Pimiento rojo", "quantity": 1, "unit": "UNIT" },
+      { "name": "Tomate", "quantity": 2, "unit": "UNIT" },
+      { "name": "Ajo", "quantity": 2, "unit": "UNIT" },
+      { "name": "Caldo de pollo", "quantity": 900, "unit": "MILLILITER" },
+      { "name": "Aceite de oliva", "quantity": 40, "unit": "MILLILITER" },
+      { "name": "Azafrán", "quantity": null, "unit": null },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Trocea el pollo, sálalo y dóralo en el aceite.",
+      "Añade el pimiento y el ajo picados y sofríe 5 minutos.",
+      "Ralla los tomates y cocina hasta que pierdan el agua.",
+      "Echa el arroz y el azafrán y remueve un minuto.",
+      "Vierte el caldo caliente y cuece 18 minutos sin remover.",
+      "Comprueba que el pollo está hecho por dentro y deja reposar 5 minutos."
+    ]
+  },
+  "8a1cb973-8b09-57b2-9652-8f11f4da9562": {
+    "name": "Garbanzos con espinacas",
+    "meal": "LUNCH",
+    "minutes": 25,
+    "servings": 4,
+    "notes": null,
+    "ingredients": [
+      { "name": "Garbanzos cocidos", "quantity": 800, "unit": "GRAM" },
+      { "name": "Espinacas", "quantity": 400, "unit": "GRAM" },
+      { "name": "Ajo", "quantity": 3, "unit": "UNIT" },
+      { "name": "Pan", "quantity": 1, "unit": "UNIT" },
+      { "name": "Tomate frito", "quantity": 100, "unit": "GRAM" },
+      { "name": "Aceite de oliva", "quantity": 40, "unit": "MILLILITER" },
+      { "name": "Comino", "quantity": null, "unit": null },
+      { "name": "Pimentón", "quantity": null, "unit": null },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Dora los ajos y la rebanada de pan en el aceite y resérvalos.",
+      "Saltea las espinacas en la misma olla hasta que bajen.",
+      "Maja los ajos y el pan con el comino y un poco de agua.",
+      "Añade a la olla el majado, el tomate y el pimentón.",
+      "Echa los garbanzos escurridos con un vaso de agua y cuece 10 minutos.",
+      "Prueba de sal y sirve."
+    ]
+  },
+  "d57cf2c5-c0f8-5c83-9f27-f1c217aafda0": {
+    "name": "Ensalada de pasta",
+    "meal": "LUNCH",
+    "minutes": 20,
+    "servings": 4,
+    "notes": "El atún se cuenta en latas.",
+    "ingredients": [
+      { "name": "Pasta", "quantity": 320, "unit": "GRAM" },
+      { "name": "Tomate", "quantity": 2, "unit": "UNIT" },
+      { "name": "Atún", "quantity": 2, "unit": "UNIT" },
+      { "name": "Maíz", "quantity": 150, "unit": "GRAM" },
+      { "name": "Aceitunas", "quantity": 80, "unit": "GRAM" },
+      { "name": "Huevo", "quantity": 2, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 40, "unit": "MILLILITER" },
+      { "name": "Vinagre", "quantity": 15, "unit": "MILLILITER" },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Cuece la pasta, escúrrela y enfríala con agua.",
+      "Cuece los huevos 10 minutos y pélalos.",
+      "Corta los tomates y los huevos.",
+      "Mezcla todo con el atún, el maíz y las aceitunas.",
+      "Aliña con aceite, vinagre y sal y sirve fría."
+    ]
+  },
+  "c7ecd64d-1430-5abe-a992-a6ee683db696": {
+    "name": "Pollo al horno con patatas",
+    "meal": "LUNCH",
+    "minutes": 75,
+    "servings": 4,
+    "notes": null,
+    "ingredients": [
+      { "name": "Pollo", "quantity": 1200, "unit": "GRAM" },
+      { "name": "Patata", "quantity": 5, "unit": "UNIT" },
+      { "name": "Cebolla", "quantity": 1, "unit": "UNIT" },
+      { "name": "Limón", "quantity": 1, "unit": "UNIT" },
+      { "name": "Ajo", "quantity": 3, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 40, "unit": "MILLILITER" },
+      { "name": "Romero", "quantity": null, "unit": null },
+      { "name": "Sal", "quantity": null, "unit": null },
+      { "name": "Pimienta", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Precalienta el horno a 200 °C.",
+      "Corta las patatas y la cebolla en rodajas y ponlas en la bandeja con sal y aceite.",
+      "Coloca el pollo encima, con sal, pimienta, ajo, romero y el zumo del limón.",
+      "Hornea unos 60 minutos y riégalo con su jugo a media cocción.",
+      "Pincha la parte más gruesa: el jugo tiene que salir claro, sin rosa."
+    ]
+  },
+  "a948c209-6c63-5bd0-9264-7ddf91ebd8c1": {
+    "name": "Espaguetis a la boloñesa",
+    "meal": "LUNCH",
+    "minutes": 40,
+    "servings": 4,
+    "notes": null,
+    "ingredients": [
+      { "name": "Espaguetis", "quantity": 400, "unit": "GRAM" },
+      { "name": "Carne picada", "quantity": 400, "unit": "GRAM" },
+      { "name": "Tomate triturado", "quantity": 400, "unit": "GRAM" },
+      { "name": "Cebolla", "quantity": 1, "unit": "UNIT" },
+      { "name": "Zanahoria", "quantity": 1, "unit": "UNIT" },
+      { "name": "Ajo", "quantity": 2, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 30, "unit": "MILLILITER" },
+      { "name": "Orégano", "quantity": null, "unit": null },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Pica muy fina la cebolla, la zanahoria y el ajo y sofríelos en el aceite.",
+      "Añade la carne y deshazla mientras se dora por completo.",
+      "Echa el tomate, el orégano y la sal y cuece 20 minutos.",
+      "Cuece los espaguetis el tiempo que diga el paquete.",
+      "Escurre la pasta y sírvela con la salsa."
+    ]
+  },
+  "35b22f53-7114-5887-bb7b-8c70ceaa1111": {
+    "name": "Paella de verduras",
+    "meal": "LUNCH",
+    "minutes": 50,
+    "servings": 4,
+    "notes": null,
+    "ingredients": [
+      { "name": "Arroz", "quantity": 320, "unit": "GRAM" },
+      { "name": "Judías verdes", "quantity": 200, "unit": "GRAM" },
+      { "name": "Pimiento rojo", "quantity": 1, "unit": "UNIT" },
+      { "name": "Alcachofa", "quantity": 2, "unit": "UNIT" },
+      { "name": "Tomate", "quantity": 2, "unit": "UNIT" },
+      { "name": "Caldo de verduras", "quantity": 1000, "unit": "MILLILITER" },
+      { "name": "Aceite de oliva", "quantity": 50, "unit": "MILLILITER" },
+      { "name": "Pimentón", "quantity": null, "unit": null },
+      { "name": "Azafrán", "quantity": null, "unit": null },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Trocea las verduras y sofríelas en el aceite 10 minutos.",
+      "Añade el tomate rallado y cocina hasta que se oscurezca.",
+      "Echa el pimentón, remueve y vierte el caldo con el azafrán y la sal.",
+      "Cuando hierva, reparte el arroz.",
+      "Cuece 10 minutos a fuego fuerte y 8 a fuego suave, sin remover.",
+      "Deja reposar 5 minutos tapada."
+    ]
+  },
+  "967aab02-49dd-5626-a60a-9ede83bdd378": {
+    "name": "Albóndigas en salsa",
+    "meal": "LUNCH",
+    "minutes": 50,
+    "servings": 4,
+    "notes": null,
+    "ingredients": [
+      { "name": "Carne picada", "quantity": 500, "unit": "GRAM" },
+      { "name": "Huevo", "quantity": 1, "unit": "UNIT" },
+      { "name": "Pan rallado", "quantity": 60, "unit": "GRAM" },
+      { "name": "Ajo", "quantity": 1, "unit": "UNIT" },
+      { "name": "Cebolla", "quantity": 1, "unit": "UNIT" },
+      { "name": "Tomate triturado", "quantity": 400, "unit": "GRAM" },
+      { "name": "Harina", "quantity": 40, "unit": "GRAM" },
+      { "name": "Aceite de oliva", "quantity": 50, "unit": "MILLILITER" },
+      { "name": "Perejil", "quantity": null, "unit": null },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Mezcla la carne con el huevo, el pan rallado, el ajo picado, el perejil y la sal.",
+      "Forma bolas y pásalas por harina.",
+      "Dóralas en el aceite y resérvalas.",
+      "Sofríe la cebolla picada en el mismo aceite y añade el tomate.",
+      "Vuelve a poner las albóndigas y cuece 20 minutos a fuego suave, hasta que estén hechas por dentro."
+    ]
+  },
+  "9b364cc5-fd21-5993-b914-d6097c570c28": {
+    "name": "Merluza al horno",
+    "meal": "LUNCH",
+    "minutes": 35,
+    "servings": 4,
+    "notes": null,
+    "ingredients": [
+      { "name": "Merluza", "quantity": 700, "unit": "GRAM" },
+      { "name": "Patata", "quantity": 3, "unit": "UNIT" },
+      { "name": "Cebolla", "quantity": 1, "unit": "UNIT" },
+      { "name": "Limón", "quantity": 1, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 40, "unit": "MILLILITER" },
+      { "name": "Perejil", "quantity": null, "unit": null },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Precalienta el horno a 190 °C.",
+      "Corta la patata y la cebolla en rodajas finas, con sal y aceite.",
+      "Hornéalas 20 minutos.",
+      "Pon la merluza encima con sal y unas rodajas de limón.",
+      "Hornea 10 minutos más, hasta que se separe en lascas, y añade el perejil."
+    ]
+  },
+  "14716089-cd7f-5d99-ba5d-2828bc6c06c9": {
+    "name": "Alubias con verduras",
+    "meal": "LUNCH",
+    "minutes": 30,
+    "servings": 4,
+    "notes": null,
+    "ingredients": [
+      { "name": "Alubias cocidas", "quantity": 800, "unit": "GRAM" },
+      { "name": "Zanahoria", "quantity": 2, "unit": "UNIT" },
+      { "name": "Cebolla", "quantity": 1, "unit": "UNIT" },
+      { "name": "Pimiento verde", "quantity": 1, "unit": "UNIT" },
+      { "name": "Tomate", "quantity": 1, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 30, "unit": "MILLILITER" },
+      { "name": "Laurel", "quantity": null, "unit": null },
+      { "name": "Pimentón", "quantity": null, "unit": null },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Pica todas las verduras y sofríelas en el aceite 10 minutos.",
+      "Añade el pimentón, remueve y cubre con dos vasos de agua.",
+      "Cuece con el laurel hasta que la zanahoria esté tierna.",
+      "Echa las alubias escurridas y cuece 5 minutos más.",
+      "Prueba de sal y sirve."
+    ]
+  },
+  "914b52d8-8c22-5cb2-8ae1-e8c5d857a197": {
+    "name": "Tortilla de patatas",
+    "meal": "DINNER",
+    "minutes": 40,
+    "servings": 4,
+    "notes": null,
+    "ingredients": [
+      { "name": "Huevo", "quantity": 6, "unit": "UNIT" },
+      { "name": "Patata", "quantity": 5, "unit": "UNIT" },
+      { "name": "Cebolla", "quantity": 1, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 200, "unit": "MILLILITER" },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Pela las patatas y córtalas en láminas finas, y la cebolla en tiras.",
+      "Fríelas juntas en el aceite a fuego medio unos 20 minutos.",
+      "Escúrrelas bien. Guarda el aceite para otra vez.",
+      "Bate los huevos con sal, añade la patata y deja reposar 5 minutos.",
+      "Cuaja la mezcla en una sartén con unas gotas de aceite, unos 4 minutos.",
+      "Dale la vuelta con un plato y cuaja el otro lado hasta que el huevo esté hecho."
+    ]
+  },
+  "0e39a683-4377-511c-b599-803b7a3210f6": {
+    "name": "Crema de calabacín",
+    "meal": "DINNER",
+    "minutes": 30,
+    "servings": 4,
+    "notes": null,
+    "ingredients": [
+      { "name": "Calabacín", "quantity": 3, "unit": "UNIT" },
+      { "name": "Patata", "quantity": 1, "unit": "UNIT" },
+      { "name": "Cebolla", "quantity": 1, "unit": "UNIT" },
+      { "name": "Queso en porciones", "quantity": 3, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 20, "unit": "MILLILITER" },
+      { "name": "Sal", "quantity": null, "unit": null },
+      { "name": "Pimienta", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Pica la cebolla y dórala en el aceite.",
+      "Añade el calabacín y la patata en trozos y sofríe 3 minutos.",
+      "Cubre de agua justo hasta las verduras y cuece 20 minutos.",
+      "Añade el queso y tritura hasta que quede fina.",
+      "Prueba de sal y pimienta."
+    ]
+  },
+  "882a4809-9770-5f57-bc2e-f4bbe7bf04b1": {
+    "name": "Revuelto de champiñones",
+    "meal": "DINNER",
+    "minutes": 15,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Champiñones", "quantity": 300, "unit": "GRAM" },
+      { "name": "Huevo", "quantity": 4, "unit": "UNIT" },
+      { "name": "Ajo", "quantity": 2, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 20, "unit": "MILLILITER" },
+      { "name": "Perejil", "quantity": null, "unit": null },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Limpia los champiñones y córtalos en láminas.",
+      "Dora el ajo en el aceite y añade los champiñones.",
+      "Cocina hasta que pierdan el agua.",
+      "Echa los huevos batidos con sal y remueve hasta que cuajen.",
+      "Sirve con perejil por encima."
+    ]
+  },
+  "c623f5ee-0a50-5dae-802a-d8080977518d": {
+    "name": "Salmón a la plancha con brócoli",
+    "meal": "DINNER",
+    "minutes": 20,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Salmón", "quantity": 300, "unit": "GRAM" },
+      { "name": "Brócoli", "quantity": 300, "unit": "GRAM" },
+      { "name": "Limón", "quantity": 1, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 15, "unit": "MILLILITER" },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Separa el brócoli en ramitos y cuécelo 5 minutos.",
+      "Sala el salmón y ponlo en la plancha caliente con el aceite.",
+      "Hazlo unos 4 minutos por cada lado, hasta que se separe en lascas.",
+      "Sirve con el brócoli y unas gotas de limón."
+    ]
+  },
+  "e028d06a-f79c-521e-b3d0-052f91b11d5a": {
+    "name": "Ensalada completa",
+    "meal": "DINNER",
+    "minutes": 15,
+    "servings": 2,
+    "notes": "El atún se cuenta en latas.",
+    "ingredients": [
+      { "name": "Lechuga", "quantity": 1, "unit": "UNIT" },
+      { "name": "Tomate", "quantity": 2, "unit": "UNIT" },
+      { "name": "Huevo", "quantity": 2, "unit": "UNIT" },
+      { "name": "Atún", "quantity": 1, "unit": "UNIT" },
+      { "name": "Zanahoria", "quantity": 1, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 30, "unit": "MILLILITER" },
+      { "name": "Vinagre", "quantity": 10, "unit": "MILLILITER" },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Cuece los huevos 10 minutos y pélalos.",
+      "Lava y trocea la lechuga y corta los tomates.",
+      "Ralla la zanahoria.",
+      "Mezcla todo con el atún escurrido y los huevos en cuartos.",
+      "Aliña con aceite, vinagre y sal."
+    ]
+  },
+  "b793876d-7661-5d7c-856d-bff49d629b43": {
+    "name": "Sopa de fideos con verduras",
+    "meal": "DINNER",
+    "minutes": 25,
+    "servings": 4,
+    "notes": null,
+    "ingredients": [
+      { "name": "Caldo de pollo", "quantity": 1200, "unit": "MILLILITER" },
+      { "name": "Fideos", "quantity": 160, "unit": "GRAM" },
+      { "name": "Zanahoria", "quantity": 2, "unit": "UNIT" },
+      { "name": "Puerro", "quantity": 1, "unit": "UNIT" },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Corta la zanahoria y el puerro en trozos pequeños.",
+      "Cuécelos en el caldo 15 minutos.",
+      "Añade los fideos y cuece el tiempo que diga el paquete.",
+      "Prueba de sal y sirve caliente."
+    ]
+  },
+  "1ac86e50-2994-56d2-a991-2abe1afe3369": {
+    "name": "Quesadillas de pollo",
+    "meal": "DINNER",
+    "minutes": 20,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Tortillas de trigo", "quantity": 4, "unit": "UNIT" },
+      { "name": "Pollo", "quantity": 200, "unit": "GRAM" },
+      { "name": "Queso rallado", "quantity": 120, "unit": "GRAM" },
+      { "name": "Pimiento rojo", "quantity": 1, "unit": "UNIT" },
+      { "name": "Cebolla", "quantity": 1, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 15, "unit": "MILLILITER" },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Corta el pollo, el pimiento y la cebolla en tiras.",
+      "Saltéalos en el aceite hasta que el pollo esté hecho por dentro.",
+      "Reparte el queso y el relleno en dos tortillas y tápalas con las otras.",
+      "Dora cada quesadilla 2 minutos por lado en una sartén.",
+      "Córtalas en triángulos."
+    ]
+  },
+  "0879c616-01b1-5121-9aab-02bd037238c2": {
+    "name": "Pisto con huevo",
+    "meal": "DINNER",
+    "minutes": 40,
+    "servings": 4,
+    "notes": null,
+    "ingredients": [
+      { "name": "Calabacín", "quantity": 2, "unit": "UNIT" },
+      { "name": "Pimiento rojo", "quantity": 1, "unit": "UNIT" },
+      { "name": "Pimiento verde", "quantity": 1, "unit": "UNIT" },
+      { "name": "Cebolla", "quantity": 1, "unit": "UNIT" },
+      { "name": "Tomate triturado", "quantity": 400, "unit": "GRAM" },
+      { "name": "Huevo", "quantity": 4, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 40, "unit": "MILLILITER" },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Corta todas las verduras en dados.",
+      "Sofríe la cebolla y los pimientos 10 minutos.",
+      "Añade el calabacín y cocina 5 minutos más.",
+      "Echa el tomate y la sal y cuece 15 minutos a fuego suave.",
+      "Haz los huevos a la plancha hasta que cuajen y sírvelos encima."
+    ]
+  },
+  "ad283cda-55d5-5afa-852d-b6c98d35d967": {
+    "name": "Tacos de alubias",
+    "meal": "DINNER",
+    "minutes": 20,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Tortillas de trigo", "quantity": 4, "unit": "UNIT" },
+      { "name": "Alubias cocidas", "quantity": 400, "unit": "GRAM" },
+      { "name": "Tomate", "quantity": 1, "unit": "UNIT" },
+      { "name": "Lechuga", "quantity": 1, "unit": "UNIT" },
+      { "name": "Queso rallado", "quantity": 60, "unit": "GRAM" },
+      { "name": "Comino", "quantity": null, "unit": null },
+      { "name": "Aceite de oliva", "quantity": 10, "unit": "MILLILITER" },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Calienta las alubias escurridas con el aceite, el comino y la sal y aplástalas un poco.",
+      "Corta la lechuga y el tomate.",
+      "Calienta las tortillas en una sartén.",
+      "Rellena con las alubias, la verdura y el queso."
+    ]
+  },
+  "e6551750-0731-50b1-a8b3-293055927023": {
+    "name": "Pizza casera de jamón y queso",
+    "meal": "DINNER",
+    "minutes": 30,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Masa de pizza", "quantity": 1, "unit": "UNIT" },
+      { "name": "Tomate frito", "quantity": 100, "unit": "GRAM" },
+      { "name": "Mozzarella", "quantity": 150, "unit": "GRAM" },
+      { "name": "Jamón cocido", "quantity": 100, "unit": "GRAM" },
+      { "name": "Orégano", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Precalienta el horno a 220 °C.",
+      "Estira la masa y cúbrela con el tomate.",
+      "Reparte la mozzarella y el jamón.",
+      "Hornea entre 12 y 15 minutos, hasta que el borde esté dorado.",
+      "Añade el orégano y corta."
+    ]
+  },
+  "88e70e27-2a78-5d6a-84e7-bc1349301eb0": {
+    "name": "Hummus con zanahoria",
+    "meal": "SNACK",
+    "minutes": 10,
+    "servings": 4,
+    "notes": null,
+    "ingredients": [
+      { "name": "Garbanzos cocidos", "quantity": 400, "unit": "GRAM" },
+      { "name": "Tahini", "quantity": 40, "unit": "GRAM" },
+      { "name": "Limón", "quantity": 1, "unit": "UNIT" },
+      { "name": "Ajo", "quantity": 1, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 30, "unit": "MILLILITER" },
+      { "name": "Zanahoria", "quantity": 3, "unit": "UNIT" },
+      { "name": "Comino", "quantity": null, "unit": null },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Escurre los garbanzos.",
+      "Tritúralos con el tahini, el zumo del limón, el ajo, el comino y la sal.",
+      "Añade agua a cucharadas hasta que quede cremoso.",
+      "Riega con el aceite y sirve con bastones de zanahoria."
+    ]
+  },
+  "44aa5541-2ffb-5af3-882c-150d18e54720": {
+    "name": "Bocadillo de queso y tomate",
+    "meal": "SNACK",
+    "minutes": 5,
+    "servings": 1,
+    "notes": null,
+    "ingredients": [
+      { "name": "Pan", "quantity": 1, "unit": "UNIT" },
+      { "name": "Queso", "quantity": 60, "unit": "GRAM" },
+      { "name": "Tomate", "quantity": 1, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 5, "unit": "MILLILITER" }
+    ],
+    "steps": [
+      "Abre el pan y riégalo con el aceite.",
+      "Corta el tomate en rodajas finas.",
+      "Rellena con el queso y el tomate."
+    ]
+  },
+  "fd37197b-13fc-51f0-bc05-b37742eb97d5": {
+    "name": "Macedonia de fruta",
+    "meal": "SNACK",
+    "minutes": 15,
+    "servings": 4,
+    "notes": null,
+    "ingredients": [
+      { "name": "Manzana", "quantity": 2, "unit": "UNIT" },
+      { "name": "Plátano", "quantity": 2, "unit": "UNIT" },
+      { "name": "Naranja", "quantity": 3, "unit": "UNIT" },
+      { "name": "Kiwi", "quantity": 2, "unit": "UNIT" }
+    ],
+    "steps": [
+      "Exprime una de las naranjas.",
+      "Pela y corta el resto de la fruta en dados.",
+      "Mezcla con el zumo y enfría 10 minutos antes de servir."
+    ]
+  },
+  "7a22fd27-6e43-5d26-ac9c-0e28a1d639b2": {
+    "name": "Arroz con leche",
+    "meal": "DESSERT",
+    "minutes": 50,
+    "servings": 4,
+    "notes": null,
+    "ingredients": [
+      { "name": "Arroz", "quantity": 120, "unit": "GRAM" },
+      { "name": "Leche", "quantity": 1000, "unit": "MILLILITER" },
+      { "name": "Azúcar", "quantity": 100, "unit": "GRAM" },
+      { "name": "Limón", "quantity": 1, "unit": "UNIT" },
+      { "name": "Canela", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Calienta la leche con la piel del limón y una rama de canela.",
+      "Cuando hierva, añade el arroz y baja el fuego.",
+      "Cuece unos 40 minutos y remueve a menudo.",
+      "Añade el azúcar en los últimos 5 minutos.",
+      "Retira la piel y la rama y deja enfriar en la nevera."
+    ]
+  },
+  "b51db4eb-b91f-5006-b44a-bc3facc11673": {
+    "name": "Bizcocho de yogur",
+    "meal": "DESSERT",
+    "minutes": 50,
+    "servings": 8,
+    "notes": null,
+    "ingredients": [
+      { "name": "Yogur natural", "quantity": 1, "unit": "UNIT" },
+      { "name": "Huevo", "quantity": 3, "unit": "UNIT" },
+      { "name": "Harina", "quantity": 240, "unit": "GRAM" },
+      { "name": "Azúcar", "quantity": 180, "unit": "GRAM" },
+      { "name": "Aceite de girasol", "quantity": 100, "unit": "MILLILITER" },
+      { "name": "Levadura química", "quantity": 16, "unit": "GRAM" },
+      { "name": "Limón", "quantity": 1, "unit": "UNIT" }
+    ],
+    "steps": [
+      "Precalienta el horno a 180 °C y engrasa un molde.",
+      "Bate los huevos con el azúcar hasta que blanqueen.",
+      "Añade el yogur, el aceite y la ralladura del limón.",
+      "Incorpora la harina tamizada con la levadura.",
+      "Hornea unos 35 minutos, hasta que un palillo salga limpio.",
+      "Deja templar antes de desmoldar."
+    ]
+  },
+  "978f8c91-1448-585f-b7d4-7ce2ffa4f249": {
+    "name": "Manzanas asadas",
+    "meal": "DESSERT",
+    "minutes": 45,
+    "servings": 4,
+    "notes": null,
+    "ingredients": [
+      { "name": "Manzana", "quantity": 4, "unit": "UNIT" },
+      { "name": "Miel", "quantity": 40, "unit": "GRAM" },
+      { "name": "Nueces", "quantity": 40, "unit": "GRAM" },
+      { "name": "Mantequilla", "quantity": 20, "unit": "GRAM" },
+      { "name": "Canela", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Precalienta el horno a 180 °C.",
+      "Quita el corazón de las manzanas sin llegar al fondo.",
+      "Rellena con las nueces, la miel, la mantequilla y la canela.",
+      "Hornea unos 35 minutos con un poco de agua en la bandeja."
+    ]
+  },
+  "41440099-7098-52a9-8336-d67755ecbf55": {
+    "name": "Mousse rápida de yogur y limón",
+    "meal": "DESSERT",
+    "minutes": 15,
+    "servings": 4,
+    "notes": null,
+    "ingredients": [
+      { "name": "Yogur natural", "quantity": 4, "unit": "UNIT" },
+      { "name": "Nata para montar", "quantity": 200, "unit": "MILLILITER" },
+      { "name": "Azúcar", "quantity": 60, "unit": "GRAM" },
+      { "name": "Limón", "quantity": 2, "unit": "UNIT" }
+    ],
+    "steps": [
+      "Monta la nata, bien fría, con el azúcar.",
+      "Mezcla el yogur con el zumo y la ralladura de los limones.",
+      "Une las dos mezclas con movimientos suaves.",
+      "Reparte en vasos y enfría al menos una hora."
+    ]
+  },
+  "679ba58b-ea4b-5f1f-855f-9272140db542": {
+    "name": "Brownie de chocolate",
+    "meal": "DESSERT",
+    "minutes": 40,
+    "servings": 8,
+    "notes": null,
+    "ingredients": [
+      { "name": "Chocolate negro", "quantity": 200, "unit": "GRAM" },
+      { "name": "Mantequilla", "quantity": 120, "unit": "GRAM" },
+      { "name": "Azúcar", "quantity": 150, "unit": "GRAM" },
+      { "name": "Huevo", "quantity": 3, "unit": "UNIT" },
+      { "name": "Harina", "quantity": 80, "unit": "GRAM" },
+      { "name": "Nueces", "quantity": 60, "unit": "GRAM" }
+    ],
+    "steps": [
+      "Precalienta el horno a 180 °C.",
+      "Funde el chocolate con la mantequilla.",
+      "Bate los huevos con el azúcar y mézclalos con el chocolate templado.",
+      "Añade la harina y las nueces troceadas.",
+      "Hornea unos 25 minutos en un molde engrasado.",
+      "Deja enfriar antes de cortar."
+    ]
+  }
+}

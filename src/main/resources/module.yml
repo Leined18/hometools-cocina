@@ -1,0 +1,14 @@
+# Quién es este módulo y cómo se comporta. La interfaz tiene los mismos datos en ui/src/app/module.ts.
+hometools:
+  module:
+    id: cocina
+    name: "Cocina"
+    description: "Recetas del día con lo que tienes en casa."
+    # Etiqueta de su tarjeta en el portal.
+    category: Hogar
+    # Uno de los iconos del portal (healthtools-portal, src/app/module-icons.ts).
+    icon: food
+    family: home
+    # Quién ve el contenido y quién lo edita: roles de Auth0 (ADR-008 de VitaTools). "*" es cualquier cuenta.
+    readers: [HOGAR]
+    editors: [HOGAR]
