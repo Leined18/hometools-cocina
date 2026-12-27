@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { AccessRequest } from './access-request';
-import { Catalog } from './catalog';
+import { Kitchen } from './kitchen';
 import { Icon } from './icon';
 import { MODULE } from './module';
 import { SessionService } from './session.service';
 
-/** Marco de la app: cabecera, sesión y catálogo. */
+/** Marco de la app: cabecera, sesión y cocina. */
 @Component({
   selector: 'ht-root',
-  imports: [AccessRequest, Catalog, Icon],
+  imports: [AccessRequest, Kitchen, Icon],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

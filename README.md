@@ -2,6 +2,12 @@
 
 **Cocina**, app de HomeTools en [VitaTools](https://github.com/Leined18/VitaTools).
 
+- **Hoy**: desayuno, comida y cena al azar, las mismas todo el día. «Otra» propone la siguiente sin repetir.
+- **Recetas**: 36 incluidas y las tuyas, que solo ves tú. Se guardan con el corazón y se adaptan al número de personas.
+- **Cocinar**: ingredientes y pasos para ir tachando. Se recuerda en el dispositivo por si se bloquea el móvil.
+- **Con Almacén** ([ADR-0001](docs/adr/0001-conexion-con-almacen.md)): dice qué hay de cada ingrediente, apunta en la lista
+  de la compra lo que falta y, al terminar, resta lo gastado. Sin Almacén, todo lo demás funciona igual.
+
 Funciona de dos formas con la misma imagen:
 
 - **Dentro del portal**, detrás del gateway: `http://localhost:8080/apps/cocina/`.
@@ -11,9 +17,11 @@ Funciona de dos formas con la misma imagen:
 
 | Quieres cambiar | Dónde |
 |---|---|
-| Nombre, descripción, icono, quién lee y quién edita, catálogo común o personal | `src/main/resources/module.yml` (API) y `ui/src/app/module.ts` (interfaz): los dos a la vez |
+| Nombre, descripción, icono, quién lee y quién edita | `src/main/resources/module.yml` (API) y `ui/src/app/module.ts` (interfaz): los dos a la vez |
 | Colores | `ui/src/theme.css` |
-| Qué datos guarda | `domain/model/ItemDetails`, `ItemJpaEntity` y la migración `V1__create_item.sql`; en la interfaz, `items.api.ts`, `item-form.ts` y `catalog.html` |
+| Qué datos guarda | `domain/model/RecipeDetails`, `RecipeJpaEntity` y la migración `V1__create_recipe.sql`; en la interfaz, `recipes.api.ts` y `recipe-form.ts` |
+| Recetas incluidas | `src/main/resources/recetario.json`. El id no se cambia nunca: la gente guarda recetas por su id |
+| Cómo se reconoce un ingrediente en Almacén | `ui/src/app/pantry.ts` |
 | Lo demás (sesión, permisos, errores, caché, métricas, imagen, CI) | es igual en todos los módulos: mejor no tocarlo |
 
 Una migración que ya se ha ejecutado en un servidor con datos no se edita: se añade `V2__...sql`.
@@ -34,16 +42,16 @@ Una migración que ya se ha ejecutado en un servidor con datos no se edita: se a
 
 | Método | Ruta | Quién | Notas |
 |---|---|---|---|
-| GET | `/api/v1/items?q=&category=&page=&size=` | lectores | `size` de 1 a 100, por nombre; `q` sin distinguir tildes |
-| GET | `/api/v1/items/{id}` | lectores | devuelve `ETag` |
-| POST | `/api/v1/items` | editores | 201 + `Location` + `ETag` |
-| PUT | `/api/v1/items/{id}` | editores | manda `If-Match` con el ETag: si otra persona guardó antes, 412 |
-| DELETE | `/api/v1/items/{id}` | editores | 204 |
-| GET | `/api/v1/categories` | lectores | categorías en uso |
+| GET | `/api/v1/recipes` | lectores | todas: las incluidas y las propias, por nombre |
+| GET | `/api/v1/recipes/{id}` | lectores | devuelve `ETag` |
+| POST | `/api/v1/recipes` | editores | 201 + `Location` + `ETag`; hasta 300 por persona |
+| PUT | `/api/v1/recipes/{id}` | editores | manda `If-Match` con el ETag: 412 si cambió. Una receta incluida responde 409 |
+| DELETE | `/api/v1/recipes/{id}` | editores | 204 |
+| PUT, DELETE | `/api/v1/recipes/{id}/saved` | editores | 204; guardarla o dejar de guardarla |
 | GET | `/search?q=&limit=&synonyms=` | lectores | buscador universal (ADR-006). La consulta no se guarda |
 
-Lectores y editores se eligen en `module.yml`. Con `catalog.shared: false`, cada persona solo alcanza lo que ha
-creado y lo ajeno responde 404.
+Lectores y editores se eligen en `module.yml`. Las recetas de otra persona responden 404. Las cantidades son enteros en
+unidades, gramos o mililitros, como en Almacén; sin cantidad es «al gusto».
 
 Los errores siguen [RFC 9457 (Problem Details)](https://www.rfc-editor.org/rfc/rfc9457) con `type`
 `https://hometools.org/problems/<motivo>`, el `traceId` de la petición y, en validaciones, un mapa `errors`

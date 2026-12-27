@@ -9,6 +9,5 @@ export const MODULE: ModuleInfo = {
   readers: ['HOGAR'],
   editors: ['HOGAR'],
   requestRole: 'HOGAR',
-  sourceRequired: false,
   notice: null,
 };

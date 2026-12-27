@@ -427,3 +427,20 @@ h3 {
     flex: 1;
   }
 }
+
+/* El color de cada comida: lo usan los dibujos, las tarjetas y el progreso al cocinar. */
+.meal-BREAKFAST {
+  --meal: #ffd27a;
+}
+.meal-LUNCH {
+  --meal: #ff9f80;
+}
+.meal-DINNER {
+  --meal: #bba6ff;
+}
+.meal-SNACK {
+  --meal: #a5ebb4;
+}
+.meal-DESSERT {
+  --meal: #ff9bc4;
+}

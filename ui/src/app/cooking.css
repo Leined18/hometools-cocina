@@ -1,0 +1,206 @@
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.title {
+  flex: 1;
+  min-width: 0;
+}
+.title h2 {
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  line-height: 1.2;
+}
+.title p {
+  margin: 4px 0 0;
+  color: var(--ht-color-text-muted);
+}
+.art {
+  flex: none;
+  width: 108px;
+  height: 72px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.progress {
+  height: 8px;
+  margin: 18px 0 24px;
+  border-radius: 8px;
+  background: var(--ht-color-surface-muted);
+  overflow: hidden;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--meal);
+  transition: width var(--ht-duration-normal) var(--ht-ease);
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) 2fr;
+  gap: 28px;
+  align-items: start;
+}
+h3 {
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+label input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.tick {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--ht-color-border);
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+label:has(input:focus-visible) {
+  outline: none;
+  box-shadow: var(--ht-focus-ring);
+}
+.done .tick {
+  border-color: var(--meal);
+  background: var(--meal);
+  color: var(--ht-color-text-on-primary);
+}
+.done .name {
+  color: var(--ht-color-text-muted);
+  text-decoration: line-through;
+}
+
+.ingredients {
+  padding: 6px 14px;
+  background: var(--ht-color-surface);
+  border: 1px solid var(--ht-color-border);
+  border-radius: 22px;
+}
+.ingredients li + li {
+  border-top: 1px solid color-mix(in srgb, var(--ht-color-border) 50%, transparent);
+}
+.ingredients label {
+  min-height: 48px;
+  border-radius: 10px;
+}
+.ingredients .tick {
+  width: 24px;
+  height: 24px;
+}
+.ingredients .tick ht-icon {
+  visibility: hidden;
+}
+.ingredients .done .tick ht-icon {
+  visibility: visible;
+}
+.name {
+  flex: 1;
+  min-width: 0;
+}
+.amount-text {
+  color: var(--ht-color-text-muted);
+  white-space: nowrap;
+}
+
+.steps {
+  display: grid;
+  gap: 10px;
+}
+.steps label {
+  padding: 16px;
+  min-height: 62px;
+  background: var(--ht-color-surface);
+  border: 1px solid var(--ht-color-border);
+  border-radius: 20px;
+  line-height: 1.5;
+}
+.steps .current label {
+  border-color: var(--meal);
+  background: color-mix(in srgb, var(--meal) 12%, var(--ht-color-surface));
+  font-size: 1.08rem;
+}
+.steps .current .tick {
+  border-color: var(--meal);
+}
+.note {
+  margin: 14px 4px 0;
+  color: var(--ht-color-text-muted);
+}
+.finish {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.explain {
+  margin: 0 0 14px;
+  color: var(--ht-color-text-muted);
+}
+.spending li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, var(--ht-color-border) 50%, transparent);
+}
+.spending-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+.spending-name small {
+  display: block;
+  color: var(--ht-color-text-muted);
+  font-weight: 400;
+}
+.spending-amount {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ht-color-text-muted);
+}
+.spending-amount input {
+  width: 84px;
+  min-height: 42px;
+  padding: 0 10px;
+  text-align: right;
+  color: var(--ht-color-text);
+  border: 1px solid var(--ht-color-border);
+  border-radius: 12px;
+  background: var(--ht-color-surface-muted);
+}
+.failed .spending-name,
+.failed small {
+  color: var(--ht-color-danger);
+}
+.spent {
+  opacity: 0.55;
+}
+
+@media (max-width: 760px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .art {
+    width: 84px;
+    height: 56px;
+  }
+}

@@ -11,14 +11,14 @@ const FALLBACK: Record<number, string> = {
   0: 'No hay conexión con el servidor. Inténtalo de nuevo en unos segundos.',
   401: 'Tu sesión ha caducado. Vuelve a iniciar sesión.',
   403: 'Tu cuenta no tiene permiso para esto. Si te lo acaban de dar, cierra sesión y vuelve a entrar.',
-  404: 'Este elemento ya no existe. Puede que alguien lo haya eliminado.',
-  412: 'Otra persona modificó este elemento mientras lo editabas. Cierra y vuelve a abrirlo para ver los cambios.',
+  404: 'Esta receta ya no existe.',
+  412: 'La receta cambió mientras la editabas. Cierra y vuelve a abrirla para ver los cambios.',
 };
 
 /** Mensajes según el tipo de problema, cuando el código HTTP no basta para explicarlo. */
 const BY_TYPE: Record<string, string> = {
   'stale-version':
-    'Los datos cambiaron mientras los editabas (quizá en otra pestaña). Cierra y vuelve a abrirlos.',
+    'Los datos cambiaron mientras los editabas (quizá en otra pestaña). Cierra y vuelve a abrirla.',
 };
 
 export function toUiProblem(error: unknown): UiProblem {

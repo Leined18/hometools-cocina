@@ -15,7 +15,9 @@ describe('toUiProblem', () => {
   });
 
   it('explains concurrent edits', () => {
-    expect(toUiProblem(new HttpErrorResponse({ status: 412 })).message).toContain('Otra persona');
+    expect(toUiProblem(new HttpErrorResponse({ status: 412 })).message).toContain(
+      'La receta cambió',
+    );
   });
 
   it('falls back to the server detail, then to a generic message', () => {

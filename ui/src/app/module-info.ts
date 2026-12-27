@@ -12,8 +12,6 @@ export interface ModuleInfo {
   editors: readonly string[];
   /** Rol que se puede pedir desde la propia app, o `null` si solo lo da un administrador. */
   requestRole: string | null;
-  /** ¿Cada elemento tiene que decir de dónde sale? */
-  sourceRequired: boolean;
   /** Aviso fijo al pie. En salud es obligatorio (ADR-006 de VitaTools). */
   notice: string | null;
 }
