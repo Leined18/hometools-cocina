@@ -166,6 +166,14 @@ import { ENERGIES, Energy } from './energy';
       }
     }
     @media (max-width: 620px) {
+      :host(.answered) .levels {
+        gap: 6px;
+      }
+      :host(.answered) .levels button {
+        gap: 5px;
+        padding-inline: 10px;
+        white-space: nowrap;
+      }
       :host(:not(.answered)) .levels {
         grid-template-columns: 1fr;
         gap: 10px;
