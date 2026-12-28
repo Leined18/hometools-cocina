@@ -71,6 +71,7 @@ describe('Kitchen', () => {
   it('works without Almacén', () => {
     http.expectOne(`${ALMACEN_API}/spaces`).flush('', { status: 404, statusText: 'Not Found' });
     fixture.detectChanges();
+    click('Con ganas');
     expect(page().textContent).toContain('Tortilla');
     expect(page().textContent).not.toContain('Tienes');
 
@@ -83,6 +84,7 @@ describe('Kitchen', () => {
 
   it('writes down only what is missing', () => {
     connectPantry();
+    click('Solo quiero ver el menú');
     expect(page().textContent).toContain('Tienes 1 de 2');
 
     click('Tortilla');

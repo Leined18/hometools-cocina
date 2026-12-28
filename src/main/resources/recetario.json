@@ -441,6 +441,89 @@
       "Prueba de sal y sirve."
     ]
   },
+  "1093c035-fda9-5f21-a9e1-40d3e7f611dd": {
+    "name": "Garbanzos salteados con espinacas",
+    "meal": "LUNCH",
+    "minutes": 12,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Garbanzos cocidos", "quantity": 400, "unit": "GRAM" },
+      { "name": "Espinacas", "quantity": 200, "unit": "GRAM" },
+      { "name": "Ajo", "quantity": 1, "unit": "UNIT" },
+      { "name": "Pimentón", "quantity": null, "unit": null },
+      { "name": "Aceite de oliva", "quantity": 15, "unit": "MILLILITER" },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Calienta el aceite en una sartén con el ajo entero, solo aplastado.",
+      "Echa las espinacas y espera a que bajen.",
+      "Añade los garbanzos escurridos, el pimentón y la sal.",
+      "Remueve 5 minutos y retira el ajo."
+    ]
+  },
+  "3a8bf56c-ccf0-58e2-9c81-05bea076220c": {
+    "name": "Cuscús con atún y maíz",
+    "meal": "LUNCH",
+    "minutes": 10,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Cuscús", "quantity": 160, "unit": "GRAM" },
+      { "name": "Atún", "quantity": 2, "unit": "UNIT" },
+      { "name": "Maíz", "quantity": 140, "unit": "GRAM" },
+      { "name": "Limón", "quantity": 1, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 15, "unit": "MILLILITER" },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Pon el cuscús en un bol con sal y cúbrelo con la misma cantidad de agua muy caliente.",
+      "Tápalo 5 minutos y suéltalo con un tenedor.",
+      "Mezcla el atún y el maíz escurridos.",
+      "Termina con el aceite y el zumo del limón."
+    ]
+  },
+  "6f8b9b86-e82c-5b84-92ab-9ba911262563": {
+    "name": "Ensalada de lentejas de bote",
+    "meal": "LUNCH",
+    "minutes": 8,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Lentejas cocidas", "quantity": 400, "unit": "GRAM" },
+      { "name": "Tomate cherry", "quantity": 200, "unit": "GRAM" },
+      { "name": "Queso feta", "quantity": 100, "unit": "GRAM" },
+      { "name": "Vinagre", "quantity": 10, "unit": "MILLILITER" },
+      { "name": "Aceite de oliva", "quantity": 15, "unit": "MILLILITER" },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Enjuaga y escurre las lentejas.",
+      "Mézclalas con los tomates lavados, enteros.",
+      "Desmenuza el queso por encima con la mano.",
+      "Aliña con aceite, vinagre y sal."
+    ]
+  },
+  "fe7eed11-c896-57fc-9f01-77ee3eab02c3": {
+    "name": "Arroz de vasito con huevo",
+    "meal": "LUNCH",
+    "minutes": 10,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Arroz cocido", "quantity": 250, "unit": "GRAM" },
+      { "name": "Huevo", "quantity": 2, "unit": "UNIT" },
+      { "name": "Guisantes congelados", "quantity": 150, "unit": "GRAM" },
+      { "name": "Salsa de soja", "quantity": 15, "unit": "MILLILITER" },
+      { "name": "Aceite de oliva", "quantity": 15, "unit": "MILLILITER" }
+    ],
+    "steps": [
+      "Calienta el aceite en una sartén y echa los guisantes congelados 4 minutos.",
+      "Añade el arroz ya cocido y remueve 2 minutos.",
+      "Haz un hueco, echa los huevos y remueve hasta que cuajen del todo.",
+      "Termina con la salsa de soja."
+    ]
+  },
   "914b52d8-8c22-5cb2-8ae1-e8c5d857a197": {
     "name": "Tortilla de patatas",
     "meal": "DINNER",
@@ -661,6 +744,81 @@
       "Reparte la mozzarella y el jamón.",
       "Hornea entre 12 y 15 minutos, hasta que el borde esté dorado.",
       "Añade el orégano y corta."
+    ]
+  },
+  "b92971cc-9be6-5df6-b634-d309a657cde8": {
+    "name": "Tortilla francesa con queso",
+    "meal": "DINNER",
+    "minutes": 8,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Huevo", "quantity": 4, "unit": "UNIT" },
+      { "name": "Queso", "quantity": 60, "unit": "GRAM" },
+      { "name": "Pan", "quantity": 4, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 15, "unit": "MILLILITER" },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Bate los huevos con la sal.",
+      "Échalos en una sartén caliente con el aceite.",
+      "Pon el queso encima, dobla la tortilla y deja que cuaje por dentro.",
+      "Sirve con el pan."
+    ]
+  },
+  "c07348da-663b-5566-9fe3-e2c3d2cb93d2": {
+    "name": "Quesadilla de jamón y queso",
+    "meal": "DINNER",
+    "minutes": 8,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Tortillas de trigo", "quantity": 4, "unit": "UNIT" },
+      { "name": "Jamón cocido", "quantity": 100, "unit": "GRAM" },
+      { "name": "Queso", "quantity": 120, "unit": "GRAM" }
+    ],
+    "steps": [
+      "Reparte el jamón y el queso en dos tortillas y tápalas con las otras dos.",
+      "Hazlas en una sartén sin aceite, 2 minutos por cada lado.",
+      "Sírvelas cuando el queso se haya fundido."
+    ]
+  },
+  "95cf2155-a716-508b-b451-788337ea1723": {
+    "name": "Merluza a la plancha con limón",
+    "meal": "DINNER",
+    "minutes": 12,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Merluza", "quantity": 2, "unit": "UNIT" },
+      { "name": "Limón", "quantity": 1, "unit": "UNIT" },
+      { "name": "Ensalada de bolsa", "quantity": 150, "unit": "GRAM" },
+      { "name": "Aceite de oliva", "quantity": 15, "unit": "MILLILITER" },
+      { "name": "Sal", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Seca la merluza con papel de cocina y sálala.",
+      "Hazla en la plancha con el aceite, unos 4 minutos por cada lado, hasta que se separe en lascas.",
+      "Sirve con la ensalada de bolsa y el zumo del limón."
+    ]
+  },
+  "a9d87321-e07b-50a4-b781-63a2926f9b1d": {
+    "name": "Crema de verduras de brik con huevo",
+    "meal": "DINNER",
+    "minutes": 12,
+    "servings": 2,
+    "notes": null,
+    "ingredients": [
+      { "name": "Crema de verduras", "quantity": 500, "unit": "MILLILITER" },
+      { "name": "Huevo", "quantity": 2, "unit": "UNIT" },
+      { "name": "Pan", "quantity": 2, "unit": "UNIT" },
+      { "name": "Aceite de oliva", "quantity": 15, "unit": "MILLILITER" }
+    ],
+    "steps": [
+      "Cuece los huevos 10 minutos en un cazo.",
+      "Calienta la crema en el microondas.",
+      "Casca los huevos, ábrelos con una cuchara y ponlos dentro.",
+      "Termina con un hilo de aceite y sirve con el pan."
     ]
   },
   "88e70e27-2a78-5d6a-84e7-bc1349301eb0": {

@@ -54,6 +54,10 @@ export class SessionService {
       this.loadPortalSession();
       return;
     }
+    // Al volver de Auth0 ya está puesta la dirección de antes: se recarga para abrir la app justo ahí.
+    auth.appState$
+      .pipe(filter((state) => /^\/#./.test(state?.target ?? '')))
+      .subscribe(() => setTimeout(() => location.reload()));
     auth.isAuthenticated$
       .pipe(
         filter(Boolean),
@@ -89,14 +93,14 @@ export class SessionService {
     );
   }
 
-  /** Dentro del portal inicia sesión el portal, en la ventana principal. */
+  /** Dentro del portal inicia sesión el portal, en la ventana principal. Sola, se vuelve a donde se estaba. */
   login(): void {
     this.error.set(null);
     if (!this.auth) {
       this.bridge.requestLogin();
       return;
     }
-    this.auth.loginWithRedirect().subscribe({
+    this.auth.loginWithRedirect({ appState: { target: `/${location.hash}` } }).subscribe({
       error: () => this.error.set('No se pudo iniciar sesión. Inténtalo de nuevo.'),
     });
   }

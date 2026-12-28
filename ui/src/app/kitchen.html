@@ -45,6 +45,12 @@
     </ul>
   } @else if (view() === 'today') {
     <ht-kitchen-hero />
+    <ht-energy-question
+      [value]="energy()"
+      [compact]="energyKnown()"
+      (chosen)="setEnergy($event)"
+      (skipped)="skippedEnergy.set(true)"
+    />
     @if (pantry.spaces().length > 1) {
       <label class="filter lead">
         <span>Tu despensa</span>
@@ -55,43 +61,45 @@
         </select>
       </label>
     }
-    <ul class="menu">
-      @for (entry of menu(); track entry.meal) {
-        @if (entry.recipe; as recipe) {
-          <li class="card" [class]="'meal-' + entry.meal">
-            <button
-              type="button"
-              class="card-open"
-              (click)="openSlot({ day: today, meal: entry.meal, recipe })"
-            >
-              <ht-meal-art class="card-art" [meal]="entry.meal" />
-              <span class="card-meal">{{ entry.name }}</span>
-              <span class="card-name">{{ recipe.name }}</span>
-              <span class="card-info">
-                <ht-icon name="clock" /> {{ recipe.minutes }} min
-                @if (coverage().get(recipe.id); as c) {
-                  <span class="have" [class.have-all]="c.have === c.total">
-                    @if (c.have === c.total) {
-                      <ht-icon name="check" /> Lo tienes todo
-                    } @else {
-                      Tienes {{ c.have }} de {{ c.total }}
-                    }
-                  </span>
-                }
-              </span>
-            </button>
-            <button
-              type="button"
-              class="another"
-              [attr.aria-label]="'Otra receta para ' + entry.name.toLowerCase()"
-              (click)="another(entry.meal)"
-            >
-              <ht-icon name="dice" /> Otra
-            </button>
-          </li>
+    @if (energyKnown()) {
+      <ul class="menu">
+        @for (entry of menu(); track entry.meal) {
+          @if (entry.recipe; as recipe) {
+            <li class="card" [class]="'meal-' + entry.meal">
+              <button
+                type="button"
+                class="card-open"
+                (click)="openSlot({ day: today, meal: entry.meal, recipe })"
+              >
+                <ht-meal-art class="card-art" [meal]="entry.meal" />
+                <span class="card-meal">{{ entry.name }}</span>
+                <span class="card-name">{{ recipe.name }}</span>
+                <span class="card-info">
+                  <ht-icon name="clock" /> {{ recipe.minutes }} min
+                  @if (coverage().get(recipe.id); as c) {
+                    <span class="have" [class.have-all]="c.have === c.total">
+                      @if (c.have === c.total) {
+                        <ht-icon name="check" /> Lo tienes todo
+                      } @else {
+                        Tienes {{ c.have }} de {{ c.total }}
+                      }
+                    </span>
+                  }
+                </span>
+              </button>
+              <button
+                type="button"
+                class="another"
+                [attr.aria-label]="'Otra receta para ' + entry.name.toLowerCase()"
+                (click)="another(entry.meal)"
+              >
+                <ht-icon name="dice" /> Otra
+              </button>
+            </li>
+          }
         }
-      }
-    </ul>
+      </ul>
+    }
     @if (pantry.empty()) {
       <p class="hint">
         Crea un espacio en Almacén y Cocina te dirá qué ingredientes tienes ya en casa.
