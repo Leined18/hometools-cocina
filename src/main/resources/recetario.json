@@ -264,6 +264,32 @@
       "Aliña con aceite, vinagre y sal y sirve fría."
     ]
   },
+  "4b0d7c1e-2f5a-5c86-9a3d-7e61b8f20c94": {
+    "name": "Pollo con miel y ajo",
+    "meal": "LUNCH",
+    "minutes": 35,
+    "servings": 3,
+    "notes": "Jugoso por dentro, caramelizado por fuera y listo en minutos con la freidora de aire. Acompáñalo con arroz blanco, puré de patatas o una ensalada fresca. Marinarlo es opcional y añade de 20 a 30 minutos.",
+    "ingredients": [
+      { "name": "Muslos de pollo", "quantity": 6, "unit": "UNIT" },
+      { "name": "Miel", "quantity": 60, "unit": "GRAM" },
+      { "name": "Ajo", "quantity": 4, "unit": "UNIT" },
+      { "name": "Salsa de soja", "quantity": 30, "unit": "MILLILITER" },
+      { "name": "Aceite de oliva", "quantity": 15, "unit": "MILLILITER" },
+      { "name": "Pimentón dulce", "quantity": null, "unit": null },
+      { "name": "Sal", "quantity": null, "unit": null },
+      { "name": "Pimienta", "quantity": null, "unit": null },
+      { "name": "Perejil", "quantity": null, "unit": null }
+    ],
+    "steps": [
+      "Mezcla en un bol 3 cucharadas de miel, el ajo picado, 2 cucharadas de salsa de soja, 1 de aceite, 1 cucharadita de pimentón, sal y pimienta.",
+      "Añade los muslos o contramuslos de pollo y cúbrelos bien con la mezcla.",
+      "Déjalos marinar entre 20 y 30 minutos si tienes tiempo.",
+      "Colócalos en la cesta de la freidora de aire sin amontonarlos.",
+      "Cocina a 200 °C entre 20 y 25 minutos, dándoles la vuelta a la mitad, hasta que estén dorados y bien hechos por dentro.",
+      "Sirve caliente con perejil fresco por encima."
+    ]
+  },
   "c7ecd64d-1430-5abe-a992-a6ee683db696": {
     "name": "Pollo al horno con patatas",
     "meal": "LUNCH",

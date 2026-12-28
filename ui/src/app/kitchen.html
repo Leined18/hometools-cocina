@@ -44,24 +44,26 @@
       }
     </ul>
   } @else if (view() === 'today') {
-    <div class="lead">
-      <h2>¿Qué comemos hoy?</h2>
-      @if (pantry.spaces().length > 1) {
-        <label class="filter">
-          <span class="ht-visually-hidden">Espacio de Almacén</span>
-          <select #space [value]="pantry.space()?.id" (change)="changeSpace(space.value)">
-            @for (s of pantry.spaces(); track s.id) {
-              <option [value]="s.id" [selected]="s.id === pantry.space()?.id">{{ s.name }}</option>
-            }
-          </select>
-        </label>
-      }
-    </div>
+    <ht-kitchen-hero />
+    @if (pantry.spaces().length > 1) {
+      <label class="filter lead">
+        <span>Tu despensa</span>
+        <select #space [value]="pantry.space()?.id" (change)="changeSpace(space.value)">
+          @for (s of pantry.spaces(); track s.id) {
+            <option [value]="s.id" [selected]="s.id === pantry.space()?.id">{{ s.name }}</option>
+          }
+        </select>
+      </label>
+    }
     <ul class="menu">
       @for (entry of menu(); track entry.meal) {
         @if (entry.recipe; as recipe) {
           <li class="card" [class]="'meal-' + entry.meal">
-            <button type="button" class="card-open" (click)="open(recipe)">
+            <button
+              type="button"
+              class="card-open"
+              (click)="openSlot({ day: today, meal: entry.meal, recipe })"
+            >
               <ht-meal-art class="card-art" [meal]="entry.meal" />
               <span class="card-meal">{{ entry.name }}</span>
               <span class="card-name">{{ recipe.name }}</span>
@@ -95,6 +97,7 @@
         Crea un espacio en Almacén y Cocina te dirá qué ingredientes tienes ya en casa.
       </p>
     }
+    <ht-planner (opened)="openSlot($event)" />
   } @else {
     <section class="toolbar" aria-label="Buscar y filtrar">
       <label class="search">
@@ -166,6 +169,16 @@
 <ht-dialog #detail size="wide" [heading]="selected()?.name ?? ''">
   @if (selected(); as recipe) {
     <div [class]="'sheet meal-' + recipe.meal">
+      @if (slot(); as s) {
+        <div class="sheet-slot">
+          <span>{{ s.date | date: "EEEE d 'de' MMMM" }}</span>
+          @if (s.day >= today) {
+            <button type="button" class="button button-ghost" (click)="anotherForSlot()">
+              <ht-icon name="dice" /> Otra para este día
+            </button>
+          }
+        </div>
+      }
       <ht-meal-art class="sheet-art" [meal]="recipe.meal" />
       <div class="sheet-meta">
         <span><ht-icon name="clock" /> {{ recipe.minutes }} min</span>
@@ -211,22 +224,27 @@
           </li>
         }
       </ul>
-      @if (missing().length) {
-        <button
-          type="button"
-          class="button button-ghost buy"
-          [disabled]="shopping() !== 'idle'"
-          (click)="buyMissing()"
-        >
-          <ht-icon [name]="shopping() === 'done' ? 'check' : 'cart'" />
-          {{
-            shopping() === 'done'
-              ? 'Apuntado en la compra'
-              : shopping() === 'busy'
-                ? 'Apuntando…'
-                : 'Apuntar lo que falta en la compra'
-          }}
-        </button>
+      @if (pantry.connected()) {
+        <div class="buy">
+          @if (missing().length) {
+            <button
+              type="button"
+              class="button button-primary"
+              [disabled]="shopping() === 'busy' || allListed()"
+              (click)="buyMissing()"
+            >
+              <ht-icon [name]="allListed() ? 'check' : 'cart'" />
+              {{
+                allListed()
+                  ? 'Apuntado en la compra'
+                  : shopping() === 'busy'
+                    ? 'Apuntando…'
+                    : 'Apuntar lo que falta en la compra'
+              }}
+            </button>
+          }
+          <ht-almacen-link />
+        </div>
       }
 
       <h3>Pasos</h3>

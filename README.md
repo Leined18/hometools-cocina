@@ -2,8 +2,10 @@
 
 **Cocina**, app de HomeTools en [VitaTools](https://github.com/Leined18/VitaTools).
 
-- **Hoy**: desayuno, comida y cena al azar, las mismas todo el día. «Otra» propone la siguiente sin repetir.
-- **Recetas**: 36 incluidas y las tuyas, que solo ves tú. Se guardan con el corazón y se adaptan al número de personas.
+- **Hoy**: la cocina y el desayuno, la comida y la cena de hoy, al azar. «Otra» propone la siguiente sin repetir.
+- **El menú** ([ADR-0002](docs/adr/0002-menu-de-la-semana.md)): esta semana, la siguiente y el mes, con lo que falta para
+  cocinarlo y un toque para apuntarlo en la compra.
+- **Recetas**: 37 incluidas y las tuyas, que solo ves tú. Se guardan con el corazón y se adaptan al número de personas.
 - **Cocinar**: ingredientes y pasos para ir tachando. Se recuerda en el dispositivo por si se bloquea el móvil.
 - **Con Almacén** ([ADR-0001](docs/adr/0001-conexion-con-almacen.md)): dice qué hay de cada ingrediente, apunta en la lista
   de la compra lo que falta y, al terminar, resta lo gastado. Sin Almacén, todo lo demás funciona igual.
@@ -21,6 +23,8 @@ Funciona de dos formas con la misma imagen:
 | Colores | `ui/src/theme.css` |
 | Qué datos guarda | `domain/model/RecipeDetails`, `RecipeJpaEntity` y la migración `V1__create_recipe.sql`; en la interfaz, `recipes.api.ts` y `recipe-form.ts` |
 | Recetas incluidas | `src/main/resources/recetario.json`. El id no se cambia nunca: la gente guarda recetas por su id |
+| Qué receta toca cada día | `ui/src/app/daily.ts` (el sorteo) y `menu.store.ts` (lo que se guarda) |
+| La imagen de la portada | `ui/src/art/kitchen.webp` y el vapor, en `ui/src/app/hero.ts` |
 | Cómo se reconoce un ingrediente en Almacén | `ui/src/app/pantry.ts` |
 | Lo demás (sesión, permisos, errores, caché, métricas, imagen, CI) | es igual en todos los módulos: mejor no tocarlo |
 

@@ -1,0 +1,184 @@
+<div class="head">
+  <h2>El menú</h2>
+  <div class="periods" role="group" aria-label="Qué días ver">
+    @for (p of periods; track p.id) {
+      <button type="button" [attr.aria-pressed]="period() === p.id" (click)="show(p.id)">
+        {{ p.name }}
+      </button>
+    }
+  </div>
+</div>
+
+@if (period() !== 'month') {
+  <ol class="week">
+    @for (day of shown(); track day.key; let i = $index) {
+      <li class="day" [class.past]="day.past" [class.today]="day.today" [style.--i]="i">
+        <h3>
+          <span class="weekday">{{ day.date | date: 'EEEE' }}</span>
+          <span class="number">{{ day.date | date: 'd' }}</span>
+        </h3>
+        @if (day.today) {
+          <span class="badge">Hoy</span>
+        }
+        <ul>
+          @for (row of day.rows; track row.meal) {
+            <li [class]="'meal-' + row.meal">
+              <button type="button" class="dish" (click)="opened.emit(row)">
+                <span class="dish-meal">{{ row.mealName }}</span>
+                <span class="dish-name">{{ row.recipe.name }}</span>
+                @if (row.missing !== null) {
+                  <span class="dish-state" [class.ready]="row.missing === 0">
+                    @if (row.missing === 0) {
+                      <ht-icon name="check" /> Lo tienes
+                    } @else {
+                      {{ row.missing === 1 ? 'Falta 1' : 'Faltan ' + row.missing }}
+                    }
+                  </span>
+                }
+              </button>
+            </li>
+          }
+        </ul>
+      </li>
+    }
+  </ol>
+} @else {
+  <div class="month">
+    <div class="calendar">
+      <div class="calendar-head">
+        <h3 aria-live="polite">{{ month() | date: 'LLLL y' }}</h3>
+        <button
+          type="button"
+          class="icon-button"
+          [class.forward]="thisMonth()"
+          [attr.aria-label]="thisMonth() ? 'Ver el mes que viene' : 'Volver a este mes'"
+          (click)="turnMonth()"
+        >
+          <ht-icon name="back" />
+        </button>
+      </div>
+      <div class="weekdays" aria-hidden="true">
+        @for (name of weekdays; track name) {
+          <span>{{ name }}</span>
+        }
+      </div>
+      <ol class="days">
+        @for (blank of blanks(); track 'b' + blank) {
+          <li aria-hidden="true"></li>
+        }
+        @for (day of shown(); track day.key; let i = $index) {
+          <li [style.--i]="i">
+            <button
+              type="button"
+              [class.past]="day.past"
+              [class.today]="day.today"
+              [attr.aria-pressed]="day.key === pickedDay().key"
+              [attr.aria-label]="day.date | date: 'EEEE d \'de\' MMMM'"
+              (click)="picked.set(day.key)"
+            >
+              <span>{{ day.date | date: 'd' }}</span>
+              <span class="dots" aria-hidden="true">
+                @for (row of day.past ? [] : day.rows; track row.meal) {
+                  <i [class]="'meal-' + row.meal" [class.lacking]="row.missing"></i>
+                }
+              </span>
+            </button>
+          </li>
+        }
+      </ol>
+      @if (pantry.connected()) {
+        <p class="legend">
+          <span><i></i> Tienes los ingredientes</span>
+          <span><i class="lacking"></i> Falta algo</span>
+        </p>
+      }
+    </div>
+    @for (day of [pickedDay()]; track day.key) {
+      <div class="picked" aria-live="polite">
+        <h3>{{ day.date | date: "EEEE d 'de' MMMM" }}</h3>
+        <ul>
+          @for (row of day.rows; track row.meal; let i = $index) {
+            <li [class]="'meal-' + row.meal" [style.--i]="i">
+              <button type="button" class="dish" (click)="opened.emit(row)">
+                <span class="dish-meal">{{ row.mealName }}</span>
+                <span class="dish-name">{{ row.recipe.name }}</span>
+                @if (row.missing !== null) {
+                  <span class="dish-state" [class.ready]="row.missing === 0">
+                    @if (row.missing === 0) {
+                      <ht-icon name="check" /> Lo tienes
+                    } @else {
+                      {{ row.missing === 1 ? 'Falta 1' : 'Faltan ' + row.missing }}
+                    }
+                  </span>
+                }
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+}
+
+@if (pantry.connected()) {
+  <section class="shop" aria-labelledby="shop-title">
+    <div class="shop-head">
+      <div>
+        <h3 id="shop-title">
+          @if (!toBuy().length) {
+            Tienes todo lo necesario
+          } @else if (!pending().length) {
+            Todo apuntado en la compra
+          } @else {
+            Te {{ pending().length === 1 ? 'falta' : 'faltan' }} {{ pending().length }}
+            {{ pending().length === 1 ? 'ingrediente' : 'ingredientes' }}
+          }
+        </h3>
+        <p>Para cocinar desde hoy hasta el {{ until() | date: "EEEE d 'de' MMMM" }}.</p>
+      </div>
+      <div class="shop-actions">
+        @if (pending().length) {
+          <button
+            type="button"
+            class="button button-primary"
+            [disabled]="busy().size > 0"
+            (click)="buy(pending())"
+          >
+            <ht-icon name="cart" /> {{ busy().size ? 'Apuntando…' : 'Apuntar todo en la compra' }}
+          </button>
+        }
+        <ht-almacen-link />
+      </div>
+    </div>
+    @if (problem()) {
+      <p class="alert alert-error" role="alert">{{ problem() }}</p>
+    }
+    <ul class="lacks">
+      @for (lack of listShown(); track lack.name + lack.unit) {
+        <li [class.listed]="lack.listed">
+          <span class="lack-name">{{ lack.name }}</span>
+          <span class="lack-amount">{{ amount(lack) }}</span>
+          @if (lack.listed) {
+            <span class="tick"><ht-icon name="check" /></span>
+            <span class="ht-visually-hidden">Apuntado</span>
+          } @else {
+            <button
+              type="button"
+              class="tick"
+              [disabled]="busy().size > 0"
+              [attr.aria-label]="'Apuntar ' + lack.name + ' en la compra'"
+              (click)="buy([lack])"
+            >
+              <ht-icon name="plus" />
+            </button>
+          }
+        </li>
+      }
+    </ul>
+    @if (listShown().length < toBuy().length) {
+      <button type="button" class="more" (click)="allShown.set(true)">
+        Ver los {{ toBuy().length }}
+      </button>
+    }
+  </section>
+}

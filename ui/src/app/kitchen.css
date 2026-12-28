@@ -52,14 +52,9 @@ ol {
 /* Hoy */
 .lead {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
   margin-bottom: 16px;
-}
-.lead h2 {
-  font-size: clamp(1.5rem, 5vw, 2.1rem);
 }
 .menu {
   display: grid;
@@ -316,8 +311,26 @@ ol {
   color: #ffb3a8;
 }
 .buy {
-  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.buy .button {
   white-space: normal;
+}
+.sheet-slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 14px;
+  color: var(--meal);
+  font-weight: 600;
+}
+.sheet-slot span::first-letter {
+  text-transform: uppercase;
 }
 .how {
   display: grid;
