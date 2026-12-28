@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -9,27 +10,25 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, forkJoin, map, Observable, of } from 'rxjs';
+import { AlmacenLink } from './almacen-link';
 import { formatAmount } from './amounts';
 import { Cooking, CookingSession, recallCooking } from './cooking';
-import { DAILY_MEALS, dayKey, pick } from './daily';
+import { DAILY_MEALS, dateOf } from './daily';
 import { initialHash, recipeIdFromHash } from './deep-link';
 import { Dialog } from './dialog';
+import { KitchenHero } from './hero';
 import { Icon } from './icon';
 import { MealArt } from './meal-art';
+import { Lack } from './menu-shopping';
+import { MenuStore, Slot } from './menu.store';
 import { coverageOf, Coverage, fold, missingOf, Need, needsOf } from './pantry';
 import { PantryStore } from './pantry.store';
+import { Planner } from './planner';
 import { toUiProblem, UiProblem } from './problem';
 import { RecipeForm } from './recipe-form';
 import { Meal, MEALS, Recipe, RecipeInput, RecipesApi } from './recipes.api';
-import { recall, remember } from './storage';
 
 type Filter = Meal | 'ALL' | 'SAVED' | 'MINE';
-
-/** Cuántas veces se ha pedido otra receta hoy, por comida. */
-interface DayChanges {
-  day: string;
-  changes: Partial<Record<Meal, number>>;
-}
 
 const FILTERS: readonly { id: Filter; name: string }[] = [
   { id: 'ALL', name: 'Todas' },
@@ -43,7 +42,17 @@ const MAX_SERVINGS = 50;
 /** La cocina: el menú de hoy, el recetario y la receta que se está cocinando. */
 @Component({
   selector: 'ht-kitchen',
-  imports: [Cooking, Dialog, Icon, MealArt, RecipeForm],
+  imports: [
+    AlmacenLink,
+    Cooking,
+    DatePipe,
+    Dialog,
+    Icon,
+    KitchenHero,
+    MealArt,
+    Planner,
+    RecipeForm,
+  ],
   templateUrl: './kitchen.html',
   styleUrl: './kitchen.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -51,6 +60,7 @@ const MAX_SERVINGS = 50;
 export class Kitchen {
   private readonly api = inject(RecipesApi);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly menuStore = inject(MenuStore);
   protected readonly pantry = inject(PantryStore);
 
   private readonly detail = viewChild.required<Dialog>('detail');
@@ -66,13 +76,12 @@ export class Kitchen {
   private toastTimer?: ReturnType<typeof setTimeout>;
 
   // --- Hoy ---
-  private readonly today = dayKey(new Date());
-  private readonly changes = signal<DayChanges['changes']>(this.recallChanges());
+  protected readonly today = this.menuStore.today;
   protected readonly menu = computed(() =>
     DAILY_MEALS.map((meal) => ({
       meal,
       name: MEALS.find((m) => m.id === meal)!.name,
-      recipe: pick(this.recipes() ?? [], meal, this.today, this.changes()[meal] ?? 0),
+      recipe: this.menuStore.recipe(this.today, meal),
     })),
   );
 
@@ -118,6 +127,12 @@ export class Kitchen {
   protected readonly selected = computed(
     () => this.recipes()?.find((r) => r.id === this.selectedId()) ?? null,
   );
+  /** De qué día y comida del menú se abrió la ficha; `null` si fue desde el recetario. */
+  private readonly openedSlot = signal<Slot | null>(null);
+  protected readonly slot = computed(() => {
+    const slot = this.openedSlot();
+    return slot && { ...slot, date: dateOf(slot.day) };
+  });
   protected readonly servings = signal(2);
   protected readonly needs = computed(() => {
     const recipe = this.selected();
@@ -126,7 +141,10 @@ export class Kitchen {
   protected readonly missing = computed(() =>
     this.pantry.connected() ? missingOf(this.needs()) : [],
   );
-  protected readonly shopping = signal<'idle' | 'busy' | 'done'>('idle');
+  protected readonly shopping = signal<'idle' | 'busy'>('idle');
+  protected readonly allListed = computed(() =>
+    this.missing().every((need) => this.pantry.isListed(lackOf(need))),
+  );
   protected readonly actionProblem = signal<string | null>(null);
 
   // --- Alta, edición y borrado ---
@@ -161,7 +179,7 @@ export class Kitchen {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (recipes) => {
-          this.recipes.set(recipes);
+          this.changeRecipes(recipes);
           this.openLink(initialHash);
         },
         error: (error) => this.loadProblem.set(toUiProblem(error)),
@@ -176,17 +194,8 @@ export class Kitchen {
   }
 
   // --- Hoy ---
-  private recallChanges(): DayChanges['changes'] {
-    const saved = recall('hoy', (v): v is DayChanges => {
-      const d = v as Partial<DayChanges> | null;
-      return d?.day === this.today && typeof d.changes === 'object' && d.changes !== null;
-    });
-    return saved?.changes ?? {};
-  }
-
   protected another(meal: Meal): void {
-    this.changes.update((all) => ({ ...all, [meal]: (all[meal] ?? 0) + 1 }));
-    remember('hoy', { day: this.today, changes: this.changes() } satisfies DayChanges);
+    this.menuStore.another(this.today, meal);
   }
 
   protected changeSpace(id: string): void {
@@ -194,12 +203,29 @@ export class Kitchen {
   }
 
   // --- Ficha ---
-  protected open(recipe: Recipe): void {
+  protected openSlot(slot: Slot): void {
+    this.open(slot.recipe, slot);
+  }
+
+  protected anotherForSlot(): void {
+    const slot = this.openedSlot();
+    const recipe = slot && this.menuStore.another(slot.day, slot.meal);
+    if (recipe) {
+      this.show(recipe, { ...slot, recipe });
+    }
+  }
+
+  protected open(recipe: Recipe, slot: Slot | null = null): void {
+    this.show(recipe, slot);
+    this.detail().open();
+  }
+
+  private show(recipe: Recipe, slot: Slot | null): void {
+    this.openedSlot.set(slot);
     this.selectedId.set(recipe.id);
     this.servings.set(recipe.servings);
     this.shopping.set('idle');
     this.actionProblem.set(null);
-    this.detail().open();
   }
 
   protected addServings(n: number): void {
@@ -236,22 +262,22 @@ export class Kitchen {
       });
   }
 
-  /** Apunta en la lista de la compra lo que falta. Lo que ya estaba apuntado (409) también vale. */
+  /** Apunta en la lista de la compra lo que falta. */
   protected buyMissing(): void {
     this.shopping.set('busy');
     this.actionProblem.set(null);
     this.run(
       forkJoin(
         this.missing().map((need) =>
-          this.pantry.buy(need.ingredient.name, need.amount, need.ingredient.unit).pipe(
+          this.pantry.buy(lackOf(need)).pipe(
             map(() => true),
-            catchError((error) => of(toUiProblem(error).status === 409)),
+            catchError(() => of(false)),
           ),
         ),
       ).pipe(
         map((results) => {
           const ok = results.every(Boolean);
-          this.shopping.set(ok ? 'done' : 'idle');
+          this.shopping.set('idle');
           this.actionProblem.set(
             ok ? null : 'No se ha podido apuntar todo en la compra. Inténtalo de nuevo.',
           );
@@ -321,7 +347,7 @@ export class Kitchen {
           if (current) {
             this.replace(saved);
           } else {
-            this.recipes.update((all) => [saved, ...(all ?? [])]);
+            this.changeRecipes([saved, ...(this.recipes() ?? [])]);
           }
           this.say(`«${saved.name}» guardada`);
         },
@@ -347,7 +373,7 @@ export class Kitchen {
         next: () => {
           this.saving.set(false);
           this.confirmDialog().close();
-          this.recipes.update((all) => (all ?? []).filter((r) => r.id !== recipe.id));
+          this.changeRecipes((this.recipes() ?? []).filter((r) => r.id !== recipe.id));
           this.say(`«${recipe.name}» eliminada`);
         },
         error: (error) => {
@@ -357,8 +383,13 @@ export class Kitchen {
       });
   }
 
+  private changeRecipes(recipes: Recipe[]): void {
+    this.recipes.set(recipes);
+    this.menuStore.use(recipes);
+  }
+
   private replace(recipe: Recipe): void {
-    this.recipes.update((all) => (all ?? []).map((r) => (r.id === recipe.id ? recipe : r)));
+    this.changeRecipes((this.recipes() ?? []).map((r) => (r.id === recipe.id ? recipe : r)));
   }
 
   private say(text: string): void {
@@ -370,4 +401,8 @@ export class Kitchen {
   private run(work: Observable<unknown>): void {
     work.pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
   }
+}
+
+function lackOf({ ingredient, amount }: Need): Lack {
+  return { name: ingredient.name, amount: amount ?? 1, unit: ingredient.unit ?? 'UNIT' };
 }

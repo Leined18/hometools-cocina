@@ -1,0 +1,425 @@
+:host {
+  display: block;
+  margin-top: 44px;
+}
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.head h2 {
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+}
+.periods {
+  display: flex;
+  padding: 5px;
+  background: var(--ht-color-surface);
+  border: 1px solid var(--ht-color-border);
+  border-radius: 999px;
+}
+.periods button {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.periods [aria-pressed='true'] {
+  color: var(--ht-color-text-on-primary);
+  background: var(--ht-color-primary);
+}
+
+/* La semana */
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+.day {
+  position: relative;
+  padding: 14px 6px 8px;
+  background: var(--ht-color-surface);
+  border: 1px solid var(--ht-color-border);
+  border-radius: 24px;
+  animation: rise 0.5s calc(var(--i) * 55ms) cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+.day h3 {
+  display: grid;
+  padding: 0 10px 8px;
+  font-weight: 600;
+}
+.weekday {
+  color: var(--ht-color-text-muted);
+  font-size: 0.86rem;
+  text-transform: capitalize;
+}
+.number {
+  font-size: 1.7rem;
+  line-height: 1.1;
+}
+.today {
+  border-color: var(--ht-color-primary);
+}
+.day.today {
+  background: linear-gradient(var(--ht-color-primary-soft), var(--ht-color-surface) 60%);
+}
+.badge {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  padding: 2px 10px;
+  color: var(--ht-color-text-on-primary);
+  background: var(--ht-color-primary);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.past > ul,
+.past > h3,
+.days .past {
+  opacity: 0.5;
+}
+.dish {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 9px 10px;
+  text-align: left;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.dish:hover {
+  background: var(--ht-color-surface-muted);
+}
+.dish-meal {
+  color: var(--meal);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.dish-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+.dish-state {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ht-color-warning);
+  font-size: 0.82rem;
+}
+.ready {
+  color: #a5ebb4;
+}
+
+/* El mes */
+.month {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 18px;
+}
+.calendar,
+.picked,
+.shop {
+  padding: clamp(16px, 2.6vw, 26px);
+  background: var(--ht-color-surface);
+  border: 1px solid var(--ht-color-border);
+  border-radius: 28px;
+}
+.calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.calendar-head h3,
+.picked h3 {
+  font-size: 1.3rem;
+}
+.calendar-head h3::first-letter,
+.picked h3::first-letter {
+  text-transform: uppercase;
+}
+.forward {
+  transform: scaleX(-1);
+}
+.weekdays,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+.weekdays {
+  margin-bottom: 4px;
+  color: var(--ht-color-text-muted);
+  font-size: 0.86rem;
+  text-align: center;
+}
+.days li {
+  animation: rise 0.4s calc(var(--i, 0) * 12ms) backwards;
+}
+.days button {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 60px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: var(--ht-color-surface-muted);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
+}
+.days button:hover {
+  transform: translateY(-2px);
+}
+.days .today {
+  border-color: var(--ht-color-primary);
+}
+.days [aria-pressed='true'] {
+  color: var(--ht-color-text-on-primary);
+  background: var(--ht-color-primary);
+  opacity: 1;
+}
+.dots {
+  display: flex;
+  gap: 4px;
+}
+.dots i,
+.legend i {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--dot);
+  border-radius: 50%;
+  background: var(--dot);
+}
+.dots i {
+  --dot: var(--meal);
+}
+.legend i {
+  --dot: var(--ht-color-text-muted);
+}
+.days [aria-pressed='true'] i {
+  --dot: var(--ht-color-text-on-primary);
+}
+.dots .lacking,
+.legend .lacking {
+  background: none;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 14px 0 0;
+  color: var(--ht-color-text-muted);
+  font-size: 0.88rem;
+}
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.picked h3 {
+  margin-bottom: 10px;
+}
+.picked li {
+  animation: rise 0.45s calc(var(--i) * 70ms) backwards;
+}
+.picked li + li {
+  border-top: 1px solid color-mix(in srgb, var(--ht-color-border) 50%, transparent);
+}
+.picked .dish {
+  padding-block: 14px;
+}
+.picked .dish-name {
+  font-size: 1.15rem;
+}
+
+/* Lo que falta */
+.shop {
+  margin-top: 18px;
+}
+.shop-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.shop h3 {
+  font-size: 1.25rem;
+}
+.shop p {
+  margin: 4px 0 0;
+  color: var(--ht-color-text-muted);
+}
+.shop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.lacks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 8px;
+}
+.lacks:not(:empty) {
+  margin-top: 18px;
+}
+.lacks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 4px 6px 4px 16px;
+  background: var(--ht-color-surface-muted);
+  border-radius: 16px;
+  transition: background-color 0.4s;
+}
+.more {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 8px;
+  color: var(--ht-color-primary-strong);
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.more:hover {
+  background: var(--ht-color-surface-muted);
+}
+.lack-name {
+  flex: 1;
+  font-weight: 600;
+}
+.lack-amount {
+  color: var(--ht-color-text-muted);
+  font-size: 0.92rem;
+}
+.tick {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: var(--ht-color-primary);
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+button.tick {
+  cursor: pointer;
+}
+button.tick:hover {
+  background: var(--ht-color-primary-soft);
+}
+.listed {
+  background: rgb(165 235 180 / 10%) !important;
+}
+.listed .tick {
+  color: #a5ebb4;
+  animation: pop 0.4s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@media (max-width: 1080px) {
+  /* Un día por fila: la fecha a la izquierda y las tres comidas al lado. */
+  .week {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .day {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    padding: 10px 8px;
+  }
+  .day h3 {
+    align-content: start;
+    padding: 10px 0 0 10px;
+  }
+  .day > ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .badge {
+    top: auto;
+    bottom: 16px;
+    right: auto;
+    left: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .month {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .day > ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .day .dish {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 10px;
+    align-items: center;
+    padding-block: 7px;
+  }
+  .day .dish-meal {
+    grid-column: 1 / -1;
+  }
+  .periods {
+    width: 100%;
+  }
+  .periods button {
+    flex: 1;
+    padding: 0 6px;
+  }
+  .days button {
+    min-height: 52px;
+  }
+  .shop-actions,
+  .shop-actions > * {
+    flex: 1 1 100%;
+  }
+  .shop-actions ht-almacen-link {
+    display: grid;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}

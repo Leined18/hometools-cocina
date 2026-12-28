@@ -39,7 +39,7 @@ class RecipeApiTest {
              "ingredients": [{"name": "Lentejas", "quantity": 300, "unit": "GRAM"}, {"name": "Sal"}],
              "steps": ["Cuece las lentejas.", "Prueba de sal."]}
             """;
-    private static final int INCLUDED = 36;
+    private static final int INCLUDED = 37;
 
     @Autowired
     private MockMvc mvc;

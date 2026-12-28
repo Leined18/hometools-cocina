@@ -50,11 +50,12 @@ describe('Kitchen', () => {
 
   afterEach(() => http.verify());
 
-  function connectPantry(): void {
+  function connectPantry(listed: object[] = []): void {
     http.expectOne(`${ALMACEN_API}/spaces`).flush([{ id: 's1', name: 'Casa', kind: 'HOME' }]);
     http
       .expectOne((r) => r.url === `${ALMACEN_API}/spaces/s1/items`)
       .flush({ items: [EGGS, POTATOES], page: 0, totalPages: 1 });
+    http.expectOne(`${ALMACEN_API}/spaces/s1/shopping`).flush(listed);
     fixture.detectChanges();
   }
 
@@ -88,10 +89,33 @@ describe('Kitchen', () => {
     click('Apuntar lo que falta');
     const request = http.expectOne(`${ALMACEN_API}/spaces/s1/shopping`);
     expect(request.request.body).toMatchObject({ name: 'Patata', quantity: 2, unit: 'UNIT' });
-    // Ya estaba apuntada: también vale.
-    request.flush({}, { status: 409, statusText: 'Conflict' });
+    request.flush({ id: 'e1', ...request.request.body, later: false, version: 0 });
     fixture.detectChanges();
     expect(page().textContent).toContain('Apuntado en la compra');
+  });
+
+  it('plans the week and asks for more of what was already listed', () => {
+    // De hoy al domingo hay tortilla cada noche: 6 huevos y 5 patatas por día.
+    const days = 7 - ((new Date().getDay() + 6) % 7);
+    const eggs = { id: 'e1', name: 'huevo', quantity: 500, unit: 'UNIT', later: false, version: 0 };
+    const potatoes = { ...eggs, id: 'e2', name: 'Patatas', quantity: 1, version: 3 };
+    connectPantry([eggs, potatoes]);
+    expect(page().querySelectorAll('ht-planner .day')).toHaveLength(7);
+    expect(page().querySelectorAll('ht-planner .past .dish-state')).toHaveLength(0);
+    expect(page().querySelector('ht-planner .shop')!.textContent).toContain(
+      'Te falta 1 ingrediente',
+    );
+
+    click('Apuntar todo en la compra');
+    const more = http.expectOne(`${ALMACEN_API}/shopping/e2`);
+    expect(more.request.body).toMatchObject({ name: 'Patatas', quantity: 5 * days - 3 });
+    expect(more.request.headers.get('If-Match')).toBe('"3"');
+    more.flush({ ...potatoes, quantity: 5 * days - 3, version: 4 });
+    fixture.detectChanges();
+    expect(page().querySelector('ht-planner .shop')!.textContent).toContain('Todo apuntado');
+
+    click('El mes');
+    expect(page().querySelectorAll('ht-planner .days button').length).toBeGreaterThan(27);
   });
 
   it('takes what was used out of Almacén, and retries only what failed', () => {

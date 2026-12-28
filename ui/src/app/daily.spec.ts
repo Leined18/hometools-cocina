@@ -1,31 +1,41 @@
-import { dayKey, pick } from './daily';
+import { addDays, monthOf, proposals, weekOf } from './daily';
 import { Recipe } from './recipes.api';
 
 const recipes = Array.from(
-  { length: 7 },
-  (_, i) => ({ id: `r${i}`, meal: i < 6 ? 'LUNCH' : 'DINNER' }) as Recipe,
+  { length: 11 },
+  (_, i) => ({ id: `r${i}`, meal: i < 10 ? 'LUNCH' : 'DINNER' }) as Recipe,
 );
+const today = (list: Recipe[], day: string) => proposals(list, 'LUNCH', day)[0].id;
 
-describe('pick', () => {
-  it('keeps the same recipe all day and only from that meal', () => {
-    const first = pick(recipes, 'LUNCH', '2026-12-27', 0);
-    expect(pick([...recipes].reverse(), 'LUNCH', '2026-12-27', 0)).toBe(first);
-    expect(first?.meal).toBe('LUNCH');
-    expect(pick(recipes, 'DINNER', '2026-12-27', 5)?.id).toBe('r6');
-    expect(pick(recipes, 'DESSERT', '2026-12-27', 0)).toBeNull();
+describe('days', () => {
+  it('starts the week on Monday, also across years', () => {
+    expect(weekOf('2027-01-01')).toEqual(weekOf('2026-12-28'));
+    expect(weekOf('2027-01-03')[0]).toBe('2026-12-28');
+    expect(weekOf('2027-01-04')[0]).toBe('2027-01-04');
+    expect(monthOf('2028-02-10')).toHaveLength(29);
+  });
+});
+
+describe('proposals', () => {
+  it('gives the same menu whatever the order they arrive in, and only from that meal', () => {
+    expect(today([...recipes].reverse(), '2026-12-28')).toBe(today(recipes, '2026-12-28'));
+    expect(proposals(recipes, 'DINNER', '2026-12-30').map((r) => r.id)).toEqual(['r10']);
+    expect(proposals(recipes, 'DESSERT', '2026-12-28')).toEqual([]);
   });
 
-  it('goes through all of them before repeating', () => {
-    const seen = [0, 1, 2, 3, 4, 5].map((n) => pick(recipes, 'LUNCH', '2026-12-27', n)!.id);
-    expect(new Set(seen).size).toBe(6);
-    expect(pick(recipes, 'LUNCH', '2026-12-27', 6)!.id).toBe(seen[0]);
+  it('does not repeat a recipe within the week', () => {
+    const week = weekOf('2026-12-28').map((day) => today(recipes, day));
+    expect(new Set(week).size).toBe(7);
+    // «Otra» da primero las que no salen esa semana, y al final las ha dado todas.
+    const others = proposals(recipes, 'LUNCH', '2026-12-30').map((r) => r.id);
+    expect(others.slice(1, 4).some((id) => week.includes(id))).toBe(false);
+    expect(new Set(others).size).toBe(10);
   });
 
-  it('changes from one day to another', () => {
-    const year = Array.from(
-      { length: 365 },
-      (_, d) => pick(recipes, 'LUNCH', dayKey(new Date(2026, 0, d + 1)), 0)!.id,
+  it('changes from one week to another', () => {
+    const mondays = Array.from({ length: 52 }, (_, i) =>
+      today(recipes, addDays('2026-12-28', i * 7)),
     );
-    expect(new Set(year).size).toBe(6);
+    expect(new Set(mondays).size).toBeGreaterThan(6);
   });
 });

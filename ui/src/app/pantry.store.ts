@@ -1,7 +1,9 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { catchError, map, Observable, of, switchMap, tap } from 'rxjs';
-import { PantryApi, Space, StockItem } from './pantry.api';
-import { MeasureUnit } from './recipes.api';
+import { catchError, forkJoin, map, Observable, of, switchMap, tap, throwError } from 'rxjs';
+import { Lack, sameName } from './menu-shopping';
+import { findItem } from './pantry';
+import { PantryApi, ShoppingEntry, Space, StockItem } from './pantry.api';
+import { toUiProblem } from './problem';
 import { recall, remember } from './storage';
 
 /** Lo que hay en casa según Almacén. Si no responde, `connected` es falso y la cocina sigue sin esos datos. */
@@ -12,6 +14,8 @@ export class PantryStore {
   readonly spaces = signal<Space[]>([]);
   readonly space = signal<Space | null>(null);
   readonly items = signal<StockItem[]>([]);
+  /** Lo que ya está en la lista de la compra. */
+  private readonly listed = signal<ShoppingEntry[]>([]);
   private readonly answered = signal(false);
   readonly connected = computed(() => this.answered() && this.space() !== null);
   /** Almacén responde, pero la persona aún no tiene ningún espacio. */
@@ -30,11 +34,19 @@ export class PantryStore {
           spaces.find((s) => s.kind === 'HOME') ??
           spaces[0] ??
           null;
-        return (space ? this.api.items(space.id) : of([])).pipe(
-          tap((items) => {
+        return (
+          space
+            ? forkJoin([
+                this.api.items(space.id),
+                this.api.shopping(space.id).pipe(catchError(() => of([]))),
+              ])
+            : of([[], []] as [StockItem[], ShoppingEntry[]])
+        ).pipe(
+          tap(([items, listed]) => {
             this.spaces.set(spaces);
             this.space.set(space);
             this.items.set(items);
+            this.listed.set(listed);
             this.answered.set(true);
           }),
         );
@@ -60,7 +72,36 @@ export class PantryStore {
       );
   }
 
-  buy(name: string, quantity: number | null, unit: MeasureUnit | null): Observable<void> {
-    return this.api.buy(this.space()!.id, name, quantity, unit);
+  /** Ya está en la lista de la compra, y con bastante cantidad. */
+  isListed(lack: Lack): boolean {
+    const entry = this.entryOf(lack.name);
+    return !!entry && !entry.later && (entry.unit !== lack.unit || entry.quantity >= lack.amount);
+  }
+
+  /** Lo apunta en la compra. Si ya estaba pero con menos, pide lo que hace falta. */
+  buy(lack: Lack): Observable<void> {
+    if (this.isListed(lack)) {
+      return of(undefined);
+    }
+    const entry = this.entryOf(lack.name);
+    // Si Almacén lo mide de otra forma, se apunta sin cantidad: él pone la suya.
+    const item = findItem(lack.name, this.items());
+    const [quantity, unit] =
+      item && item.unit !== lack.unit ? [null, null] : [lack.amount, lack.unit];
+    return (
+      entry
+        ? this.api.buyMore(entry, entry.unit === lack.unit ? lack.amount : entry.quantity)
+        : this.api.buy(this.space()!.id, lack.name, quantity, unit)
+    ).pipe(
+      map((saved) => this.listed.update((all) => [...all.filter((e) => e.id !== saved.id), saved])),
+      // Alguien lo apuntó mientras tanto: también vale.
+      catchError((error) =>
+        toUiProblem(error).status === 409 ? of(undefined) : throwError(() => error),
+      ),
+    );
+  }
+
+  private entryOf(name: string): ShoppingEntry | undefined {
+    return this.listed().find((entry) => sameName(entry.name, name));
   }
 }

@@ -20,6 +20,19 @@ export interface StockItem {
   unit: MeasureUnit;
 }
 
+/** Algo de la lista de la compra. Llega con más datos, que se devuelven igual al cambiarlo. */
+export interface ShoppingEntry {
+  id: string;
+  name: string;
+  quantity: number;
+  unit: MeasureUnit;
+  /** Para más adelante. */
+  later: boolean;
+  /** En qué lista está; la de la comida es `GROCERIES`. */
+  list?: string;
+  version: number;
+}
+
 interface StockPage {
   items: StockItem[];
   page: number;
@@ -56,20 +69,34 @@ export class PantryApi {
     });
   }
 
+  /** Lo que ya está apuntado en la lista de la comida. */
+  shopping(spaceId: string): Observable<ShoppingEntry[]> {
+    return this.http
+      .get<ShoppingEntry[]>(`${ALMACEN_API}/spaces/${spaceId}/shopping`)
+      .pipe(map((all) => all.filter((entry) => (entry.list ?? 'GROCERIES') === 'GROCERIES')));
+  }
+
   /** Lo apunta en la lista de la compra. */
   buy(
     spaceId: string,
     name: string,
     quantity: number | null,
     unit: MeasureUnit | null,
-  ): Observable<void> {
-    return this.http
-      .post(`${ALMACEN_API}/spaces/${spaceId}/shopping`, {
-        name,
-        category: 'Comida',
-        quantity,
-        unit,
-      })
-      .pipe(map(() => undefined));
+  ): Observable<ShoppingEntry> {
+    return this.http.post<ShoppingEntry>(`${ALMACEN_API}/spaces/${spaceId}/shopping`, {
+      name,
+      category: 'Comida',
+      quantity,
+      unit,
+    });
+  }
+
+  /** Pide más de algo que ya estaba apuntado. */
+  buyMore(entry: ShoppingEntry, quantity: number): Observable<ShoppingEntry> {
+    return this.http.put<ShoppingEntry>(
+      `${ALMACEN_API}/shopping/${entry.id}`,
+      { ...entry, quantity, later: false },
+      { headers: { 'If-Match': `"${entry.version}"` } },
+    );
   }
 }
