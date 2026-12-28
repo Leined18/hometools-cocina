@@ -170,8 +170,9 @@ import { ENERGIES, Energy } from './energy';
         gap: 6px;
       }
       :host(.answered) .levels button {
-        gap: 5px;
-        padding-inline: 10px;
+        gap: 0;
+        padding-inline: 4px 10px;
+        font-size: 0.94rem;
         white-space: nowrap;
       }
       :host(:not(.answered)) .levels {
