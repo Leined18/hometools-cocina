@@ -16,6 +16,8 @@ import { Cooking, CookingSession, recallCooking } from './cooking';
 import { DAILY_MEALS, dateOf } from './daily';
 import { initialHash, recipeIdFromHash } from './deep-link';
 import { Dialog } from './dialog';
+import { EnergyQuestion } from './energy-question';
+import { Energy, suits } from './energy';
 import { KitchenHero } from './hero';
 import { Icon } from './icon';
 import { MealArt } from './meal-art';
@@ -28,10 +30,11 @@ import { toUiProblem, UiProblem } from './problem';
 import { RecipeForm } from './recipe-form';
 import { Meal, MEALS, Recipe, RecipeInput, RecipesApi } from './recipes.api';
 
-type Filter = Meal | 'ALL' | 'SAVED' | 'MINE';
+type Filter = Meal | 'ALL' | 'SAVED' | 'MINE' | 'EASY';
 
 const FILTERS: readonly { id: Filter; name: string }[] = [
   { id: 'ALL', name: 'Todas' },
+  { id: 'EASY', name: 'Sin esfuerzo' },
   { id: 'SAVED', name: 'Guardadas' },
   { id: 'MINE', name: 'Mías' },
   ...MEALS,
@@ -47,6 +50,7 @@ const MAX_SERVINGS = 50;
     Cooking,
     DatePipe,
     Dialog,
+    EnergyQuestion,
     Icon,
     KitchenHero,
     MealArt,
@@ -77,6 +81,9 @@ export class Kitchen {
 
   // --- Hoy ---
   protected readonly today = this.menuStore.today;
+  protected readonly energy = this.menuStore.energy;
+  protected readonly skippedEnergy = signal(false);
+  protected readonly energyKnown = computed(() => !!this.energy() || this.skippedEnergy());
   protected readonly menu = computed(() =>
     DAILY_MEALS.map((meal) => ({
       meal,
@@ -113,7 +120,9 @@ export class Kitchen {
             ? r.saved
             : filter === 'MINE'
               ? r.mine
-              : r.meal === filter,
+              : filter === 'EASY'
+                ? suits(r, 'LOW')
+                : r.meal === filter,
       )
       .filter((r) => {
         const all = fold([r.name, ...r.ingredients.map((i) => i.name)].join(' '));
@@ -196,6 +205,10 @@ export class Kitchen {
   // --- Hoy ---
   protected another(meal: Meal): void {
     this.menuStore.another(this.today, meal);
+  }
+
+  protected setEnergy(energy: Energy): void {
+    this.menuStore.setEnergy(energy);
   }
 
   protected changeSpace(id: string): void {

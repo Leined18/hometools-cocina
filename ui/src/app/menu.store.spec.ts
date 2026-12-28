@@ -3,7 +3,10 @@ import { MenuStore } from './menu.store';
 import { Recipe } from './recipes.api';
 
 const recipes = (n: number) =>
-  Array.from({ length: n }, (_, i) => ({ id: `r${i}`, meal: 'LUNCH' }) as Recipe);
+  Array.from(
+    { length: n },
+    (_, i) => ({ id: `r${i}`, meal: 'LUNCH', minutes: 30, steps: [] }) as unknown as Recipe,
+  );
 
 describe('MenuStore', () => {
   beforeEach(() => localStorage.clear());
@@ -23,6 +26,32 @@ describe('MenuStore', () => {
     const later = store();
     later.use(recipes(30));
     expect(ids(later)).toEqual(before);
+  });
+
+  it('adapts today to the energy there is, and gives the plan back', () => {
+    const easy = recipes(3).map((r, i) => ({
+      ...r,
+      id: `easy${i}`,
+      minutes: 10,
+      steps: ['Mezcla'],
+    }));
+    const long = recipes(9).map((r) => ({ ...r, minutes: 90, steps: ['Hornea'] }));
+    const menu = store();
+    menu.use(long);
+    const planned = menu.recipe(menu.today, 'LUNCH')!.id;
+    menu.use([...long, ...easy]);
+    const others = ids(menu).filter((id) => id !== planned);
+
+    menu.setEnergy('LOW');
+    expect(menu.recipe(menu.today, 'LUNCH')!.id).toMatch(/^easy/);
+    expect(menu.another(menu.today, 'LUNCH')!.id).toMatch(/^easy/);
+    expect(ids(menu)).toEqual(expect.arrayContaining(others));
+
+    const later = store();
+    expect(later.energy()).toBe('LOW');
+    later.use([...long, ...easy]);
+    later.setEnergy('HIGH');
+    expect(later.recipe(later.today, 'LUNCH')!.id).toBe(planned);
   });
 
   it('fills the gap when a recipe is deleted', () => {

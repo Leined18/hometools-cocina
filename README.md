@@ -5,7 +5,8 @@
 - **Hoy**: la cocina y el desayuno, la comida y la cena de hoy, al azar. «Otra» propone la siguiente sin repetir.
 - **El menú** ([ADR-0002](docs/adr/0002-menu-de-la-semana.md)): esta semana, la siguiente y el mes, con lo que falta para
   cocinarlo y un toque para apuntarlo en la compra.
-- **Recetas**: 37 incluidas y las tuyas, que solo ves tú. Se guardan con el corazón y se adaptan al número de personas.
+- **¿Con cuánta energía llegas hoy?** ([ADR-0003](docs/adr/0003-energia-de-hoy.md)): solo cambia el menú de hoy.
+- **Recetas**: 45 incluidas y las tuyas, que solo ves tú. Se guardan con el corazón y se adaptan al número de personas.
 - **Cocinar**: ingredientes y pasos para ir tachando. Se recuerda en el dispositivo por si se bloquea el móvil.
 - **Con Almacén** ([ADR-0001](docs/adr/0001-conexion-con-almacen.md)): dice qué hay de cada ingrediente, apunta en la lista
   de la compra lo que falta y, al terminar, resta lo gastado. Sin Almacén, todo lo demás funciona igual.
