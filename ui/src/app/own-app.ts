@@ -40,9 +40,16 @@ export function listenForInstall(win: Window = window): void {
     :host {
       display: flex;
       align-items: center;
+      gap: 8px;
     }
     a {
+      color: inherit;
       text-decoration: none;
+    }
+    @media (max-width: 560px) {
+      .button {
+        padding-inline: 12px;
+      }
     }
     p {
       position: fixed;
