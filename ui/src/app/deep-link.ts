@@ -11,3 +11,13 @@ const RECIPE_LINK = /^#receta\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-
 export function recipeIdFromHash(hash: string): string | null {
   return RECIPE_LINK.exec(hash)?.[1] ?? null;
 }
+
+/** El recetario; sin hash, el menú de hoy. */
+export const RECIPES = '#recetas';
+
+/** Deja en la dirección por dónde va la persona, sin añadir un paso al historial: recargar la devuelve ahí. */
+export function writePlace(hash: string): void {
+  if (location.hash !== hash) {
+    history.replaceState(null, '', hash || location.pathname + location.search);
+  }
+}

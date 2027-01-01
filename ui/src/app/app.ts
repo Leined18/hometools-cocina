@@ -3,12 +3,13 @@ import { AccessRequest } from './access-request';
 import { Kitchen } from './kitchen';
 import { Icon } from './icon';
 import { MODULE } from './module';
+import { OwnApp } from './own-app';
 import { SessionService } from './session.service';
 
 /** Marco de la app: cabecera, sesión y cocina. */
 @Component({
   selector: 'ht-root',
-  imports: [AccessRequest, Kitchen, Icon],
+  imports: [AccessRequest, Icon, Kitchen, OwnApp],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

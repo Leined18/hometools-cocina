@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   DestroyRef,
   inject,
   signal,
@@ -14,7 +15,7 @@ import { AlmacenLink } from './almacen-link';
 import { formatAmount } from './amounts';
 import { Cooking, CookingSession, recallCooking } from './cooking';
 import { DAILY_MEALS, dateOf } from './daily';
-import { initialHash, recipeIdFromHash } from './deep-link';
+import { initialHash, RECIPES, recipeIdFromHash, writePlace } from './deep-link';
 import { Dialog } from './dialog';
 import { EnergyQuestion } from './energy-question';
 import { Energy, suits } from './energy';
@@ -75,7 +76,9 @@ export class Kitchen {
   protected readonly filters = FILTERS;
   protected readonly recipes = signal<Recipe[] | null>(null);
   protected readonly loadProblem = signal<UiProblem | null>(null);
-  protected readonly view = signal<'today' | 'recipes'>('today');
+  protected readonly view = signal<'today' | 'recipes'>(
+    initialHash === RECIPES ? 'recipes' : 'today',
+  );
   protected readonly toast = signal('');
   private toastTimer?: ReturnType<typeof setTimeout>;
 
@@ -142,6 +145,7 @@ export class Kitchen {
     const slot = this.openedSlot();
     return slot && { ...slot, date: dateOf(slot.day) };
   });
+  protected readonly sheetOpen = signal(false);
   protected readonly servings = signal(2);
   protected readonly needs = computed(() => {
     const recipe = this.selected();
@@ -171,6 +175,14 @@ export class Kitchen {
   constructor() {
     this.load();
     this.run(this.pantry.load());
+
+    effect(() => {
+      // Hasta tener las recetas no se sabe si el enlace con el que se abrió lleva a alguna.
+      if (this.recipes()) {
+        const recipe = this.sheetOpen() ? this.selectedId() : null;
+        writePlace(recipe ? `#receta/${recipe}` : this.view() === 'recipes' ? RECIPES : '');
+      }
+    });
 
     // Enlaces del buscador universal con la app ya abierta. Los que la abren se miran al cargar las recetas.
     const onHashChange = () => this.openLink(location.hash);
@@ -231,6 +243,7 @@ export class Kitchen {
   protected open(recipe: Recipe, slot: Slot | null = null): void {
     this.show(recipe, slot);
     this.detail().open();
+    this.sheetOpen.set(true);
   }
 
   private show(recipe: Recipe, slot: Slot | null): void {
