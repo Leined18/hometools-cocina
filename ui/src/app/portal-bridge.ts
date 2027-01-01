@@ -4,7 +4,8 @@
  * El portal ya tiene la sesión: la app le pide el token por postMessage en vez de abrir su propio login.
  * Así no hacen falta ventanas emergentes, que fallan en móviles y en las apps instaladas.
  *
- * - La app → portal: { type: 'healthtools:token-request' } y { type: 'healthtools:login-request' }.
+ * - La app → portal: { type: 'healthtools:token-request' }, { type: 'healthtools:login-request' }
+ *   y { type: 'healthtools:place', entry: '#…' }, por dónde va la persona.
  * - El portal → la app: { type: 'healthtools:token', accessToken: string | null, name?: string }.
  *
  * El prefijo «healthtools:» es el del portal de VitaTools, común a todas las familias.
@@ -13,6 +14,7 @@
  */
 export const TOKEN_REQUEST = 'healthtools:token-request';
 export const LOGIN_REQUEST = 'healthtools:login-request';
+export const PLACE = 'healthtools:place';
 export const TOKEN_RESPONSE = 'healthtools:token';
 
 export interface PortalSession {
@@ -135,5 +137,28 @@ export class PortalBridge {
     for (const origin of portalTargets(this.win.location)) {
       this.win.parent.postMessage({ type }, origin);
     }
+  }
+}
+
+/**
+ * Le cuenta al portal por dónde va la persona, para que recargar o compartir la dirección la deje ahí. Los navegadores no
+ * avisan cuando la propia app cambia su dirección con `history`: por eso se envuelve.
+ */
+export function announcePlace(win: Window = window): void {
+  if (win.parent === win) {
+    return;
+  }
+  const tell = () => {
+    for (const origin of portalTargets(win.location)) {
+      win.parent.postMessage({ type: PLACE, entry: win.location.hash }, origin);
+    }
+  };
+  win.addEventListener('hashchange', tell);
+  for (const change of ['pushState', 'replaceState'] as const) {
+    const original = win.history[change].bind(win.history);
+    win.history[change] = (...args) => {
+      original(...args);
+      tell();
+    };
   }
 }

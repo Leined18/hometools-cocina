@@ -159,4 +159,16 @@ describe('Kitchen', () => {
     expect((again.nativeElement as HTMLElement).textContent).toContain('Sigue cocinando Tortilla');
     expect(JSON.parse(localStorage.getItem('cocina:cocinando')!).steps).toEqual([0]);
   });
+
+  it('keeps in the address where the person is, so that reloading comes back', () => {
+    connectPantry();
+    click('Recetas');
+    expect(location.hash).toBe('#recetas');
+    click('Tortilla');
+    expect(location.hash).toBe(`#receta/${OMELETTE.id}`);
+    page().querySelector('dialog[open]')!.dispatchEvent(new Event('close'));
+    fixture.detectChanges();
+    expect(location.hash).toBe('#recetas');
+    history.replaceState(null, '', '/');
+  });
 });

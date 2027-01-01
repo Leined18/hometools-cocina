@@ -1,5 +1,7 @@
 import {
+  announcePlace,
   NATIVE_PORTAL_ORIGINS,
+  PLACE,
   PortalBridge,
   portalTargets,
   readPortalSession,
@@ -109,5 +111,36 @@ describe('PortalBridge', () => {
   it('fails when the portal does not answer in time', async () => {
     const { win } = fakeWindow();
     await expect(new PortalBridge(win, 10).session()).rejects.toThrow('El portal no respondió');
+  });
+});
+
+describe('announcePlace', () => {
+  it('tells the portal where the person is, however the address changes', () => {
+    const postMessage = vi.fn();
+    const win = Object.assign(new EventTarget(), {
+      parent: { postMessage },
+      location: {
+        origin: 'https://vitatools.es',
+        hash: '#a',
+        ancestorOrigins: ['https://vitatools.es'],
+      },
+      history: { pushState: vi.fn(), replaceState: vi.fn() },
+    });
+    const replaceState = win.history.replaceState;
+    announcePlace(win as unknown as Window);
+    win.history.replaceState(null, '', '#a');
+    expect(replaceState).toHaveBeenCalledWith(null, '', '#a');
+    win.location.hash = '#b';
+    win.dispatchEvent(new Event('hashchange'));
+    expect(postMessage.mock.calls).toEqual([
+      [{ type: PLACE, entry: '#a' }, 'https://vitatools.es'],
+      [{ type: PLACE, entry: '#b' }, 'https://vitatools.es'],
+    ]);
+  });
+
+  it('says nothing when the app is open by itself', () => {
+    const win = new EventTarget() as Window & { parent: unknown };
+    (win as { parent: unknown }).parent = win;
+    expect(() => announcePlace(win)).not.toThrow();
   });
 });

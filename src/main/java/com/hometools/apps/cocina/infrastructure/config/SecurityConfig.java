@@ -50,7 +50,7 @@ class SecurityConfig {
     static final Set<String> KNOWN_ROLES = Set.of("ADMIN", "THERAPIST", "CLIENT", "VIEWER", "HOGAR");
 
     private static final String[] PUBLIC_FILES = {
-        "/", "/index.html", "/favicon.ico", "/*.js", "/*.css", "/media/**", "/manifest"
+        "/", "/index.html", "/favicon.ico", "/app.webmanifest", "/icons/**", "/*.js", "/*.css", "/media/**", "/manifest"
     };
 
     /** CSP sin frame-ancestors: quién puede abrir la app en un iframe se configura aparte (csp(...)). */

@@ -15,6 +15,9 @@
 
   <!-- Dentro del portal, quién eres ya lo dice su barra. -->
   <div class="session">
+    @if (!session.embedded) {
+      <ht-own-app />
+    }
     @if (session.authenticated() && !session.embedded) {
       <span class="avatar" aria-hidden="true">{{ initials(session.user()?.name) }}</span>
       <span class="session-name">

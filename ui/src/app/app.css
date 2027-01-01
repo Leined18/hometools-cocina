@@ -123,9 +123,6 @@
 }
 
 @media (max-width: 560px) {
-  .topbar {
-    flex-wrap: nowrap;
-  }
   .brand-sub,
   .avatar,
   .session-name {

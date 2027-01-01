@@ -174,7 +174,7 @@
 }
 
 <!-- Ficha -->
-<ht-dialog #detail size="wide" [heading]="selected()?.name ?? ''">
+<ht-dialog #detail (closed)="sheetOpen.set(false)" size="wide" [heading]="selected()?.name ?? ''">
   @if (selected(); as recipe) {
     <div [class]="'sheet meal-' + recipe.meal">
       @if (slot(); as s) {
